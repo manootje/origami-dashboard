@@ -1124,6 +1124,8 @@ views:
                           - origami_base
                         button_action:
                           tap_action:
+                            action: toggle
+                          hold_action:
                             action: more-info
                         sub_button:
                           bottom:
@@ -1131,6 +1133,8 @@ views:
                               sub_button_type: slider
                               always_visible: true
                               allow_light_slider_to_0: true
+                              visibility: >-
+                                ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.kajplats_e27_cws_globe_1055lm']?.attributes?.supported_color_modes ?? [])}
                         state_content: state
                         rows: auto
                   # Plugs
@@ -1281,6 +1285,8 @@ views:
                       - origami_base
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
                       bottom:
@@ -1288,6 +1294,8 @@ views:
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.slaapkamer']?.attributes?.supported_color_modes ?? [])}
                     state_content: state
                     rows: auto
                   - type: custom:bubble-card
@@ -1300,6 +1308,8 @@ views:
                       - origami_base
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
                       bottom:
@@ -1307,6 +1317,8 @@ views:
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.slaapkamer_zoutlamp']?.attributes?.supported_color_modes ?? [])}
                     state_content: state
                     rows: auto
                   - type: vertical-stack
@@ -1398,6 +1410,8 @@ views:
                       - origami_base
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
                       bottom:
@@ -1405,6 +1419,8 @@ views:
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.bureaulamp']?.attributes?.supported_color_modes ?? [])}
                     state_content: state
                     rows: auto
                   - type: custom:bubble-card
@@ -1417,6 +1433,8 @@ views:
                       - origami_base
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
                       bottom:
@@ -1424,6 +1442,8 @@ views:
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.werkkamer_lelijke_lamp']?.attributes?.supported_color_modes ?? [])}
                     state_content: state
                     rows: auto
                   - type: vertical-stack
@@ -1515,6 +1535,8 @@ views:
                       - origami_base
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
                       bottom:
@@ -1522,6 +1544,8 @@ views:
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.badkamer_plafond_badkamer']?.attributes?.supported_color_modes ?? [])}
                     state_content: state
                     rows: auto
                   - type: vertical-stack
@@ -1613,6 +1637,8 @@ views:
                       - origami_base
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
                       bottom:
@@ -1620,6 +1646,8 @@ views:
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.hal']?.attributes?.supported_color_modes ?? [])}
                     state_content: state
                     rows: auto
                   - type: vertical-stack
@@ -1711,6 +1739,8 @@ views:
                       - origami_base
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
                       bottom:
@@ -1718,6 +1748,8 @@ views:
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.lsc_power_strip_eu_excl_power_meter_socket_4']?.attributes?.supported_color_modes ?? [])}
                     state_content: state
                     rows: auto
                   - type: vertical-stack
