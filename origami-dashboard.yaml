@@ -1,0 +1,3520 @@
+# Home dashboard built from Origami (hazymorning/origami) parts, adapted to this home.
+# Needs: Origami theme + font, Bubble Card 3.4+ with Bubble Card Tools and the Origami modules
+# (Base, Popup, Header, Tiles, Button, Slider, Media, Graph), Origami Notifications,
+# Origami Weather, Origami Header, Navbar Card.
+# Helpers to create first (see chat): light group "Woonkamer" (light.woonkamer),
+# dropdown "Selected speaker" (input_select.selected_speaker), template number "Group volume"
+# (number.group_volume), scripts "Playback" and "Set group volume", and the Woonkamer scenes.
+views:
+  - type: sections
+    title: Home
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+          # ---------------------------------------------------------------- Greeting
+          # The greeting changes with the time of day. Change the words in the template.
+          - type: custom:bubble-card
+            card_type: separator
+            name: "${(h => h < 6 ? 'Nog wakker?' : h < 12 ? 'Goedemorgen' : h < 18 ? 'Goedemiddag' : h < 22 ? 'Goedeavond' : 'Goedenacht')(new Date().getHours())}"
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              value_position: above
+              value_size: var(--ha-font-size-s)
+              value_max_width: 100px
+            grid_options:
+              columns: full
+              rows: auto
+          # Notifications: the washer while it runs, its maintenance when due, server warnings,
+          # low batteries and Home Assistant's own notifications and updates.
+          - type: custom:origami-notifications
+            weather: weather.forecast_home
+            batteries: true
+            hide_when_empty: false
+            rotate: 3
+            entities:
+              - entity: binary_sensor.washing_machine_running
+                name: Wasmachine
+              - entity: binary_sensor.keuken_washing_machine_maintenance_due
+                name: Wasmachine-onderhoud
+              - binary_sensor.werkkamer_server_warnings
+            css: |
+              :host {
+                --origami-pad: var(--ha-space-4);
+                --origami-gap: var(--ha-space-4);
+                --origami-tile: var(--ha-space-10);
+                --origami-row-tile: var(--ha-space-12);
+                --origami-icon: var(--icon-size-m);
+                --origami-radius: var(--radius-inner);
+                --origami-card-bg: var(--fill-subtle);
+                --origami-row-bg: var(--fill-subtle);
+                --accent-color: var(--fill-active);
+                --ha-tile-icon-border-radius: var(--radius-inner);
+                --ha-tile-info-primary-font-size: var(--ha-font-size-m);
+                --ha-tile-info-primary-font-weight: var(--ha-font-weight-bold);
+                --ha-tile-info-secondary-font-size: var(--ha-font-size-s);
+                --ha-tile-info-secondary-font-weight: var(--ha-font-weight-medium);
+                --ha-tile-info-secondary-color: var(--secondary-text-color);
+              }
+              ha-card { box-shadow: none; }
+              .texts { min-height: calc(var(--origami-tile) + 2 * var(--origami-pad)); }
+              .slide { gap: var(--ha-space-1); }
+              .icon {
+                background: color-mix(in srgb, var(--tile-color) var(--tint-strength), var(--ha-card-background, var(--card-background-color)));
+                box-shadow: var(--ha-card-box-shadow, none);
+              }
+              .head .icon.idle { color: var(--primary-text-color); }
+              .badge {
+                top: -6px;
+                inset-inline-end: -6px;
+                min-width: 20px;
+                height: 20px;
+                padding: 0 6px 0 6px;
+                border-radius: 10px;
+                font-size: 12px;
+                font-weight: var(--ha-font-weight-bold);
+                box-shadow: none;
+              }
+              .list { gap: var(--ha-space-2); }
+              .row { padding: var(--ha-space-3); }
+              .row .title {
+                font-size: var(--ha-font-size-m);
+                font-weight: var(--ha-font-weight-bold);
+              }
+              .row .message { font-size: var(--ha-font-size-s); }
+              .heading {
+                font-weight: var(--ha-font-weight-bold);
+                font-size: var(--ha-font-size-l);
+              }
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Weather
+          - type: custom:origami-weather
+            weather_entity: weather.forecast_home
+            color_mode: theme
+            card_height: 160px
+            card_padding: '0'
+            card_offset: 16px 0px 0px 0px
+            sun_size: 30
+            moon_size: 30
+            sun_moon_x: dynamic
+            cloud_effects: false
+            background_mode: images
+            weather_image_path: diorama/light/
+            weather_image_path_dark: diorama/dark/
+            weather_image_type: webp
+            weather_image_front: true
+            background_thresholds:
+              - value: sunny
+                color: '#eee5d7'
+                color_dark: '#453728'
+              - value: partlycloudy
+                color: '#dee9ef'
+                color_dark: '#2f3e46'
+              - value: cloudy
+                color: '#e2e5e7'
+                color_dark: '#35393c'
+              - value: fog
+                color: '#e8e7e5'
+                color_dark: '#312f2e'
+              - value: rainy
+                color: '#d9e1ea'
+                color_dark: '#2f3946'
+              - value: pouring
+                color: '#d7dde4'
+                color_dark: '#2d363f'
+              - value: lightning
+                color: '#e5dfe8'
+                color_dark: '#3f3743'
+              - value: lightning-rainy
+                color: '#dfdbe2'
+                color_dark: '#37313c'
+              - value: hail
+                color: '#d3dfdf'
+                color_dark: '#293838'
+              - value: snowy
+                color: '#e5eaec'
+                color_dark: '#344043'
+              - value: snowy-rainy
+                color: '#dde2e5'
+                color_dark: '#383d41'
+              - value: windy
+                color: '#dce6e3'
+                color_dark: '#2f3f3c'
+              - value: windy-variant
+                color: '#dae1de'
+                color_dark: '#2f3936'
+              - value: clear-night
+                color: '#e0e3ed'
+                color_dark: '#2b2f40'
+              - value: exceptional
+                color: '#eadad3'
+                color_dark: '#47332c'
+            visibility_fade: true
+            remember_switches: true
+            card_tap_action:
+              action: toggle
+              entity: origami.forecast
+            css: |
+              #weather-bg > img { object-position: right bottom; }
+              @media (min-width: 768px) { :host { margin: 0px 0px 0px 0px !important; } }
+            button_containers:
+              - name: Now
+                padding: var(--ha-space-4, 16px) var(--ha-space-4, 16px) var(--ha-space-4, 16px) calc(var(--ha-space-4, 16px) + 4px)
+                visibility:
+                  - condition: state
+                    entity: origami.forecast
+                    state: 'off'
+                buttons:
+                  - name: Temperature and condition
+                    entity: weather.forecast_home
+                    style: vertical
+                    inner_gap: 6px
+                    elements:
+                      - type: text
+                        size: 12px
+                        weight: '500'
+                        overflow: wrap
+                      - type: text
+                        attribute: temperature
+                        size: 40px
+                        weight: '700'
+                        precision: 0
+                        format: °
+              - name: Days
+                position: custom
+                position_anchor: top-left
+                position_x: '0'
+                position_y: '0'
+                custom_width: 100%
+                padding: 44px max(0px, calc(63.5px - 12.5cqw))
+                layout: horizontal-scroll
+                scroll_count: 5
+                row_height: 100%
+                align_items: stretch
+                gap: '0'
+                align: center
+                scroll_fade: true
+                scroll_fade_size: 48px
+                background: true
+                grouped: true
+                border: none
+                blurred_background: true
+                background_blur: 16
+                background_color: 'color-mix(in srgb, var(--origami-card-bg-color, var(--ha-card-background, var(--card-background-color, #fff))) 30%, transparent)'
+                button_style: vertical
+                button_gap: 5px
+                button_text_size: 12px
+                button_icon_size: 28px
+                visibility:
+                  - condition: state
+                    entity: origami.forecast
+                    state: 'on'
+                buttons:
+                  - &day
+                    name: Vandaag
+                    entity: weather.forecast_home
+                    forecast: daily
+                    forecast_offset: 0
+                    tap_action:
+                      action: toggle
+                      entity: origami.forecast
+                    elements:
+                      - type: text
+                        attribute: datetime
+                        format: '%a'
+                        weight: '500'
+                      - type: icon
+                        icon: weather
+                        margin: 5px 0 4px
+                      - type: text
+                        attribute: temperature
+                        format: °
+                        size: 15px
+                        weight: '700'
+                      - type: text
+                        attribute: templow
+                        format: °
+                        size: 13px
+                        weight: '500'
+                      - type: bar
+                        bar_shape: curve
+                        bar_height: 2px
+                        bar_color: color-mix(in srgb, currentColor 22%, transparent)
+                        margin: '-75px 0 0'
+                        bar_values:
+                          - attribute: temperature
+                            marker_size: 28px
+                            marker_gap: true
+                  - <<: *day
+                    name: Morgen
+                    forecast_offset: 1
+                  - <<: *day
+                    name: Overmorgen
+                    forecast_offset: 2
+                  - <<: *day
+                    name: Over 3 dagen
+                    forecast_offset: 3
+                  - <<: *day
+                    name: Over 4 dagen
+                    forecast_offset: 4
+                  - <<: *day
+                    name: Over 5 dagen
+                    forecast_offset: 5
+                  - <<: *day
+                    name: Over 6 dagen
+                    forecast_offset: 6
+                  - <<: *day
+                    name: Over 7 dagen
+                    forecast_offset: 7
+                  - <<: *day
+                    name: Over 8 dagen
+                    forecast_offset: 8
+                  - <<: *day
+                    name: Over 9 dagen
+                    forecast_offset: 9
+            grid_options:
+              columns: full
+
+          # ---------------------------------------------------------------- Favorites
+          - type: custom:bubble-card
+            card_type: separator
+            name: Favorieten
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+              icon_size: var(--icon-size-m)
+            grid_options:
+              columns: full
+              rows: auto
+            sub_button:
+              main:
+                - name: Alles
+                  icon: mdi:chevron-right
+                  show_name: true
+                  content_layout: icon-right
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#popup_favorites'
+          # Tiles only show while they matter. Add more by copying one.
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_tiles
+            origami_tiles:
+              scroll: true
+            grid_options:
+              columns: full
+              rows: auto
+            sub_button:
+              bottom:
+                # The washer, while it runs, with its progress
+                - name: Wasmachine
+                  entity: sensor.washing_machine_progress
+                  icon: mdi:washing-machine
+                  force_icon: true
+                  origami_tiles:
+                    name: ${num(state, 0, '%')}
+                    state: Wasmachine
+                  visibility:
+                    - condition: state
+                      entity: binary_sensor.washing_machine_running
+                      state: 'on'
+                  tap_action:
+                    action: more-info
+                    entity: sensor.washing_machine_state
+                # The TV, while it's on
+                - name: TV
+                  entity: media_player.woonkamer_shield_tv
+                  icon: mdi:television
+                  visibility:
+                    - condition: state
+                      entity: media_player.woonkamer_shield_tv
+                      state_not:
+                        - 'off'
+                        - standby
+                        - unavailable
+                        - unknown
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#popup_tv'
+                  hold_action:
+                    action: more-info
+                # Music, while the Shield plays, with the cover as its picture
+                - name: Muziek
+                  entity: media_player.shield
+                  icon: mdi:speaker
+                  force_icon: true
+                  origami_tiles:
+                    color: var(--state-media_player-active-color)
+                    image: ${attr.entity_picture}
+                  visibility:
+                    - condition: state
+                      entity: media_player.shield
+                      state: playing
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#popup_music'
+                  hold_action:
+                    action: more-info
+                # The all-lights script
+                - name: Lampen
+                  icon: mdi:lightbulb-group
+                  tap_action:
+                    action: perform-action
+                    perform_action: script.alles_aan_uit_lampenlijst
+
+          # ---------------------------------------------------------------- Rooms
+          - type: custom:bubble-card
+            card_type: separator
+            name: Ruimtes
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+              value_style: chip
+              icon_size: var(--icon-size-l)
+            grid_options:
+              columns: full
+              rows: auto
+            sub_button:
+              main:
+                # The average of every room's temperature sensor
+                - name: Temperatuur
+                  icon: mdi:thermometer
+                  origami_header:
+                    name: >-
+                      ${(t => t.length ? num(t.reduce((a, b) => a + b, 0) / t.length, 0) + '°' : '–')(
+                      ['sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature', 'sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_2',
+                      'sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_3', 'sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_4',
+                      'sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_5', 'sensor.slaapkamer_klimaat_sensor_slaapkamer_temperature',
+                      'sensor.klimaatsensor_hal_temperature']
+                      .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+                  tap_action:
+                    action: none
+          # One card per room. A tap opens the room's pop-up, a hold opens its lights.
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: light.woonkamer_licht_toren
+            name: Woonkamer
+            icon: mdi:sofa
+            modules:
+              - origami_base
+            origami_base:
+              tile: true
+              vertical: true
+            grid_options:
+              columns: 6
+              rows: auto
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_woonkamer'
+              hold_action:
+                action: more-info
+            sub_button:
+              main:
+                - icon: mdi:chevron-right
+                  origami_base:
+                    icon: >-
+                      ${!['off', 'standby', 'unavailable', 'unknown'].includes(states('media_player.woonkamer_shield_tv')) ? 'mdi:television'
+                      : states('media_player.shield') === 'playing' ? 'mdi:music-note' : 'mdi:chevron-right'}
+              bottom:
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                  icon: mdi:circle
+                  origami_base:
+                    color: >-
+                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0)}° |
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0, '%')}
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: light.kajplats_e27_cws_globe_1055lm
+            name: Keuken
+            icon: mdi:pot-mix
+            modules:
+              - origami_base
+            origami_base:
+              tile: true
+              vertical: true
+            grid_options:
+              columns: 6
+              rows: auto
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_keuken'
+              hold_action:
+                action: more-info
+            sub_button:
+              main:
+                - icon: mdi:chevron-right
+              bottom:
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_2
+                  icon: mdi:circle
+                  origami_base:
+                    color: >-
+                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_2
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0)}° |
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_2
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0, '%')}
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: light.slaapkamer
+            name: Slaapkamer
+            icon: mdi:bed
+            modules:
+              - origami_base
+            origami_base:
+              tile: true
+              vertical: true
+            grid_options:
+              columns: 6
+              rows: auto
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_slaapkamer'
+              hold_action:
+                action: more-info
+            sub_button:
+              main:
+                - icon: mdi:chevron-right
+              bottom:
+                - entity: sensor.slaapkamer_klimaat_sensor_slaapkamer_temperature
+                  icon: mdi:circle
+                  origami_base:
+                    color: >-
+                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                - entity: sensor.slaapkamer_klimaat_sensor_slaapkamer_temperature
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0)}° |
+                - entity: sensor.slaapkamer_klimaat_sensor_slaapkamer_humidity
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0, '%')}
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: light.bureaulamp
+            name: Werkkamer
+            icon: mdi:desktop-tower
+            modules:
+              - origami_base
+            origami_base:
+              tile: true
+              vertical: true
+            grid_options:
+              columns: 6
+              rows: auto
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_werkkamer'
+              hold_action:
+                action: more-info
+            sub_button:
+              main:
+                - icon: mdi:chevron-right
+              bottom:
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_5
+                  icon: mdi:circle
+                  origami_base:
+                    color: >-
+                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_5
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0)}° |
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_5
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0, '%')}
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: light.badkamer_plafond_badkamer
+            name: Badkamer
+            icon: mdi:shower
+            modules:
+              - origami_base
+            origami_base:
+              tile: true
+              vertical: true
+            grid_options:
+              columns: 6
+              rows: auto
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_badkamer'
+              hold_action:
+                action: more-info
+            sub_button:
+              main:
+                - icon: mdi:chevron-right
+              bottom:
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_4
+                  icon: mdi:circle
+                  origami_base:
+                    color: >-
+                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_4
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0)}° |
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_4
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0, '%')}
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: light.hal
+            name: Hal
+            icon: mdi:door-open
+            modules:
+              - origami_base
+            origami_base:
+              tile: true
+              vertical: true
+            grid_options:
+              columns: 6
+              rows: auto
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_hal'
+              hold_action:
+                action: more-info
+            sub_button:
+              main:
+                - icon: mdi:chevron-right
+              bottom:
+                - entity: sensor.klimaatsensor_hal_temperature
+                  icon: mdi:circle
+                  origami_base:
+                    color: >-
+                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                - entity: sensor.klimaatsensor_hal_temperature
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0)}° |
+                - entity: sensor.klimaatsensor_hal_humidity
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0, '%')}
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: light.lsc_power_strip_eu_excl_power_meter_socket_4
+            name: Balkon
+            icon: mdi:flower
+            modules:
+              - origami_base
+            origami_base:
+              tile: true
+              vertical: true
+            grid_options:
+              columns: 6
+              rows: auto
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_balkon'
+              hold_action:
+                action: more-info
+            sub_button:
+              main:
+                - icon: mdi:chevron-right
+              bottom:
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                  icon: mdi:circle
+                  origami_base:
+                    color: >-
+                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0)}° |
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity
+                  show_icon: false
+                  origami_base:
+                    name: ${num(state, 0, '%')}
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Eetkamer
+            icon: mdi:flatware
+            modules:
+              - origami_base
+            origami_base:
+              tile: true
+              vertical: true
+            grid_options:
+              columns: 6
+              rows: auto
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_eetkamer'
+              hold_action:
+                action: none
+
+          # ================================================================ POP-UPS
+          # Hidden until a button navigates to their hash. All live in this view.
+
+          # ---------------------------------------------------------------- Woonkamer
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_woonkamer'
+            name: Woonkamer
+            button_type: name
+            show_icon: false
+            scrolling_effect: false
+            margin: 7px
+            margin_top_mobile: 22px
+            popup_mode: adaptive-dialog
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            origami_popup:
+              mini_popups:
+                # The arrow beside All opens a row for each lamp
+                lamps:
+                  - type: custom:bubble-card
+                    card_type: sub-buttons
+                    modules:
+                      - origami_slider
+                    sub_button:
+                      main: []
+                      bottom:
+                        - entity: light.woonkamer_licht_toren
+                          name: Lichttoren
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                        - entity: light.woonkamer_donut
+                          name: Donut
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                        - entity: light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm
+                          name: Tradfri globe
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                        - entity: light.bol_groot
+                          name: Bol groot
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                        - entity: light.globe_small
+                          name: Bol klein
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                        - entity: light.woonkamer_schakelaar_groeilampen
+                          name: Groeilampen
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                # The palette on All opens the scenes
+                scenes:
+                  width: fit-content
+                  frameless: true
+                  cards:
+                    - type: custom:bubble-card
+                      card_type: sub-buttons
+                      modules:
+                        - origami_base
+                        - origami_button
+                      origami_button:
+                        columns: 1
+                        icon_size: var(--icon-size-xs)
+                        active: >-
+                          ${(() => {
+                            const lamps = hass.states['light.woonkamer'];
+                            const since = lamps?.state === 'on' ? Date.parse(lamps.last_changed) - 10000 : Infinity;
+                            return ['scene.woonkamer_nacht', 'scene.woonkamer_ochtend', 'scene.woonkamer_avond', 'scene.woonkamer_film']
+                              .filter((id) => Date.parse(states(id)) >= since)
+                              .sort((a, b) => Date.parse(states(b)) - Date.parse(states(a)))[0] ?? '';
+                          })()}
+                      sub_button:
+                        main: []
+                        bottom:
+                          - name: Ochtend
+                            icon: mdi:weather-sunset-up
+                            show_name: true
+                            tap_action:
+                              action: perform-action
+                              perform_action: scene.turn_on
+                              target:
+                                entity_id: scene.woonkamer_ochtend
+                          - name: Avond
+                            icon: mdi:weather-sunset-down
+                            show_name: true
+                            tap_action:
+                              action: perform-action
+                              perform_action: scene.turn_on
+                              target:
+                                entity_id: scene.woonkamer_avond
+                          - name: Film
+                            icon: mdi:movie-open-outline
+                            show_name: true
+                            tap_action:
+                              action: perform-action
+                              perform_action: scene.turn_on
+                              target:
+                                entity_id: scene.woonkamer_film
+                          - name: Nacht
+                            icon: mdi:weather-night
+                            show_name: true
+                            tap_action:
+                              action: perform-action
+                              perform_action: scene.turn_on
+                              target:
+                                entity_id: scene.woonkamer_nacht
+            cards:
+              - type: vertical-stack
+                cards:
+                  # Media: the Shield as the room's player
+                  - type: custom:bubble-card
+                    card_type: media-player
+                    button_type: state
+                    entity: media_player.shield
+                    name: Speaker
+                    icon: mdi:speaker
+                    modules:
+                      - origami_base
+                      - origami_media
+                    origami_base:
+                      group: true
+                    origami_media:
+                      cover:
+                        - background
+                        - icon
+                      cover_mix: 10
+                      cover_blur: true
+                    hide:
+                      power_button: true
+                      previous_button: true
+                      next_button: true
+                      volume_button: true
+                      play_pause_button: true
+                    tap_action:
+                      action: navigate
+                      navigation_path: '#popup_music'
+                    button_action:
+                      tap_action:
+                        action: navigate
+                        navigation_path: '#popup_music'
+                    sub_button:
+                      bottom_layout: rows
+                      main:
+                        - icon: mdi:play
+                          show_background: true
+                          origami_base:
+                            icon: "${state === 'playing' ? 'mdi:pause' : ''}"
+                          tap_action:
+                            action: perform-action
+                            perform_action: media_player.media_play_pause
+                            target:
+                              entity_id: media_player.shield
+                        - icon: mdi:skip-next
+                          show_background: false
+                          tap_action:
+                            action: perform-action
+                            perform_action: media_player.media_next_track
+                            target:
+                              entity_id: media_player.shield
+                      bottom:
+                        - entity: media_player.shield
+                          sub_button_type: slider
+                          always_visible: true
+                    rows: auto
+                  # Lights: the header counts the lamps of the group that are on, and opens the lights pop-up
+                  - type: vertical-stack
+                    cards:
+                      - type: custom:bubble-card
+                        card_type: separator
+                        name: Lampen
+                        modules:
+                          - origami_base
+                          - origami_header
+                        origami_header:
+                          weight: medium
+                          icon_size: var(--icon-size-s)
+                        sub_button:
+                          main:
+                            - entity: light.woonkamer
+                              icon: mdi:chevron-right
+                              show_name: true
+                              content_layout: icon-right
+                              show_background: false
+                              origami_header:
+                                name: >-
+                                  ${(ids => (n => n ? n + ' of ' + ids.length + ' aan' : 'Alles uit')(ids.filter((id) =>
+                                  states(id) === 'on').length))(attr.entity_id ?? [])}
+                              tap_action:
+                                action: navigate
+                                navigation_path: '#popup_lights'
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: switch
+                        entity: light.woonkamer
+                        name: Alles
+                        icon: mdi:lightbulb-multiple
+                        modules:
+                          - origami_base
+                        button_action:
+                          tap_action:
+                            action: more-info
+                        sub_button:
+                          bottom_layout: rows
+                          main:
+                            - icon: mdi:palette-outline
+                              tap_action:
+                                action: fire-dom-event
+                                mini_popup: scenes
+                            - icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
+                          bottom:
+                            - name: Alle lampen
+                              group:
+                                - sub_button_type: slider
+                                  always_visible: true
+                                - icon: mdi:chevron-down
+                                  fill_width: false
+                                  show_background: true
+                                  tap_action:
+                                    action: fire-dom-event
+                                    mini_popup: lamps
+                        state_content: state
+                        rows: auto
+                  # Climate: the header shows the temperature and the humidity
+                  - type: vertical-stack
+                    cards:
+                      - type: custom:bubble-card
+                        card_type: separator
+                        name: Klimaat
+                        modules:
+                          - origami_base
+                          - origami_header
+                        origami_header:
+                          weight: medium
+                          icon_size: var(--icon-size-2xs)
+                        sub_button:
+                          main:
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                              icon: mdi:circle
+                              show_state: true
+                              show_background: false
+                              origami_header:
+                                name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity'), 0, '%')}
+                                color: >-
+                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: name
+                        entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                        show_icon: false
+                        show_name: false
+                        modules:
+                          - origami_base
+                          - origami_graph
+                        origami_base:
+                          frameless: true
+                        origami_graph:
+                          entities:
+                            - sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                          color: temperature
+                          grid: true
+                          points: last
+                        tap_action:
+                          action: more-info
+                        button_action:
+                          tap_action:
+                            action: more-info
+                  # The grow lights as a compact row
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.woonkamer_groeilampen_muur
+                    name: Groeilampen
+                    icon: mdi:sprout
+                    modules:
+                      - origami_base
+                    origami_base:
+                      compact: true
+                      toggle: true
+                      tile: true
+                    sub_button:
+                      main:
+                        - icon: mdi:circle
+                          show_background: true
+                          tap_action:
+                            action: toggle
+                    rows: 1
+                  # Everything off
+                  - type: custom:bubble-card
+                    card_type: sub-buttons
+                    modules:
+                      - origami_base
+                      - origami_button
+                    origami_button:
+                      background: false
+                      align: center
+                      muted: true
+                      icon_size: var(--icon-size-xs)
+                      padding: var(--ha-space-6) 0 0 0
+                    sub_button:
+                      main: []
+                      bottom:
+                        - name: Alles uit
+                          icon: mdi:power
+                          show_name: true
+                          origami_button:
+                            disabled: >-
+                              ${['light.woonkamer', 'media_player.woonkamer_shield_tv', 'switch.woonkamer_groeilampen_muur']
+                              .every((id) => ['off', 'standby', 'unavailable', 'unknown'].includes(states(id)))}
+                          tap_action:
+                            action: perform-action
+                            perform_action: homeassistant.turn_off
+                            target:
+                              entity_id:
+                                - light.woonkamer
+                                - media_player.woonkamer_shield_tv
+                                - switch.woonkamer_groeilampen_muur
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Keuken
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_keuken'
+            name: Keuken
+            button_type: name
+            show_icon: false
+            scrolling_effect: false
+            margin: 7px
+            margin_top_mobile: 22px
+            popup_mode: adaptive-dialog
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            cards:
+              - type: vertical-stack
+                cards:
+                  # The washer
+                  - type: custom:bubble-card
+                    card_type: sub-buttons
+                    modules:
+                      - origami_base
+                      - origami_tiles
+                    origami_tiles:
+                      layout: list
+                      slim: true
+                      dividers: true
+                    sub_button:
+                      main: []
+                      bottom:
+                        - entity: sensor.washing_machine_state
+                          name: Wasmachine
+                          icon: mdi:washing-machine
+                          tap_action:
+                            action: more-info
+                        - entity: sensor.washing_machine_time_remaining
+                          name: Tijd te gaan
+                          show_icon: false
+                          tap_action:
+                            action: more-info
+                        - entity: sensor.washing_machine_program
+                          name: Programma
+                          show_icon: false
+                          tap_action:
+                            action: more-info
+                  # Lights
+                  - type: vertical-stack
+                    cards:
+                      - type: custom:bubble-card
+                        card_type: separator
+                        name: Lampen
+                        modules:
+                          - origami_base
+                          - origami_header
+                        origami_header:
+                          weight: medium
+                          icon_size: var(--icon-size-s)
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: switch
+                        entity: light.kajplats_e27_cws_globe_1055lm
+                        name: Raamlamp
+                        icon: mdi:lightbulb
+                        modules:
+                          - origami_base
+                        button_action:
+                          tap_action:
+                            action: more-info
+                        sub_button:
+                          bottom:
+                            - entity: light.kajplats_e27_cws_globe_1055lm
+                              sub_button_type: slider
+                              always_visible: true
+                              allow_light_slider_to_0: true
+                        state_content: state
+                        rows: auto
+                  # Plugs
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.lsc_power_strip_eu_excl_power_meter_socket_1
+                    name: Stekker 1
+                    icon: mdi:power-socket-eu
+                    modules:
+                      - origami_base
+                    origami_base:
+                      compact: true
+                      toggle: true
+                      tile: true
+                    sub_button:
+                      main:
+                        - icon: mdi:circle
+                          show_background: true
+                          tap_action:
+                            action: toggle
+                    rows: 1
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.lsc_power_strip_eu_excl_power_meter_socket_2
+                    name: Stekker 2
+                    icon: mdi:power-socket-eu
+                    modules:
+                      - origami_base
+                    origami_base:
+                      compact: true
+                      toggle: true
+                      tile: true
+                    sub_button:
+                      main:
+                        - icon: mdi:circle
+                          show_background: true
+                          tap_action:
+                            action: toggle
+                    rows: 1
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: switch.lsc_power_strip_eu_excl_power_meter_socket_3
+                    name: Stekker 3
+                    icon: mdi:power-socket-eu
+                    modules:
+                      - origami_base
+                    origami_base:
+                      compact: true
+                      toggle: true
+                      tile: true
+                    sub_button:
+                      main:
+                        - icon: mdi:circle
+                          show_background: true
+                          tap_action:
+                            action: toggle
+                    rows: 1
+                  # Climate
+                  - type: vertical-stack
+                    cards:
+                      - type: custom:bubble-card
+                        card_type: separator
+                        name: Klimaat
+                        modules:
+                          - origami_base
+                          - origami_header
+                        origami_header:
+                          weight: medium
+                          icon_size: var(--icon-size-2xs)
+                        sub_button:
+                          main:
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_2
+                              icon: mdi:circle
+                              show_state: true
+                              show_background: false
+                              origami_header:
+                                name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_2'), 0, '%')}
+                                color: >-
+                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: name
+                        entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_2
+                        show_icon: false
+                        show_name: false
+                        modules:
+                          - origami_base
+                          - origami_graph
+                        origami_base:
+                          frameless: true
+                        origami_graph:
+                          entities:
+                            - sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_2
+                          color: temperature
+                          grid: true
+                          points: last
+                        tap_action:
+                          action: more-info
+                        button_action:
+                          tap_action:
+                            action: more-info
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Slaapkamer
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_slaapkamer'
+            name: Slaapkamer
+            button_type: name
+            show_icon: false
+            scrolling_effect: false
+            margin: 7px
+            margin_top_mobile: 22px
+            popup_mode: adaptive-dialog
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: separator
+                    name: Lampen
+                    modules:
+                      - origami_base
+                      - origami_header
+                    origami_header:
+                      weight: medium
+                      icon_size: var(--icon-size-s)
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: light.slaapkamer
+                    name: Plafond
+                    icon: mdi:lightbulb
+                    modules:
+                      - origami_base
+                    button_action:
+                      tap_action:
+                        action: more-info
+                    sub_button:
+                      bottom:
+                        - entity: light.slaapkamer
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                    state_content: state
+                    rows: auto
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: light.slaapkamer_zoutlamp
+                    name: Zoutlamp
+                    icon: mdi:lamp
+                    modules:
+                      - origami_base
+                    button_action:
+                      tap_action:
+                        action: more-info
+                    sub_button:
+                      bottom:
+                        - entity: light.slaapkamer_zoutlamp
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                    state_content: state
+                    rows: auto
+                  - type: vertical-stack
+                    cards:
+                      - type: custom:bubble-card
+                        card_type: separator
+                        name: Klimaat
+                        modules:
+                          - origami_base
+                          - origami_header
+                        origami_header:
+                          weight: medium
+                          icon_size: var(--icon-size-2xs)
+                        sub_button:
+                          main:
+                            - entity: sensor.slaapkamer_klimaat_sensor_slaapkamer_temperature
+                              icon: mdi:circle
+                              show_state: true
+                              show_background: false
+                              origami_header:
+                                name: ${num(state, 1)}° / ${num(states('sensor.slaapkamer_klimaat_sensor_slaapkamer_humidity'), 0, '%')}
+                                color: >-
+                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: name
+                        entity: sensor.slaapkamer_klimaat_sensor_slaapkamer_temperature
+                        show_icon: false
+                        show_name: false
+                        modules:
+                          - origami_base
+                          - origami_graph
+                        origami_base:
+                          frameless: true
+                        origami_graph:
+                          entities:
+                            - sensor.slaapkamer_klimaat_sensor_slaapkamer_temperature
+                          color: temperature
+                          grid: true
+                          points: last
+                        tap_action:
+                          action: more-info
+                        button_action:
+                          tap_action:
+                            action: more-info
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Werkkamer
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_werkkamer'
+            name: Werkkamer
+            button_type: name
+            show_icon: false
+            scrolling_effect: false
+            margin: 7px
+            margin_top_mobile: 22px
+            popup_mode: adaptive-dialog
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: separator
+                    name: Lampen
+                    modules:
+                      - origami_base
+                      - origami_header
+                    origami_header:
+                      weight: medium
+                      icon_size: var(--icon-size-s)
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: light.bureaulamp
+                    name: Bureaulamp
+                    icon: mdi:desk-lamp
+                    modules:
+                      - origami_base
+                    button_action:
+                      tap_action:
+                        action: more-info
+                    sub_button:
+                      bottom:
+                        - entity: light.bureaulamp
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                    state_content: state
+                    rows: auto
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: light.werkkamer_lelijke_lamp
+                    name: Lelijke lamp
+                    icon: mdi:floor-lamp
+                    modules:
+                      - origami_base
+                    button_action:
+                      tap_action:
+                        action: more-info
+                    sub_button:
+                      bottom:
+                        - entity: light.werkkamer_lelijke_lamp
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                    state_content: state
+                    rows: auto
+                  - type: vertical-stack
+                    cards:
+                      - type: custom:bubble-card
+                        card_type: separator
+                        name: Klimaat
+                        modules:
+                          - origami_base
+                          - origami_header
+                        origami_header:
+                          weight: medium
+                          icon_size: var(--icon-size-2xs)
+                        sub_button:
+                          main:
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_5
+                              icon: mdi:circle
+                              show_state: true
+                              show_background: false
+                              origami_header:
+                                name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_5'), 0, '%')}
+                                color: >-
+                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: name
+                        entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_5
+                        show_icon: false
+                        show_name: false
+                        modules:
+                          - origami_base
+                          - origami_graph
+                        origami_base:
+                          frameless: true
+                        origami_graph:
+                          entities:
+                            - sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_5
+                          color: temperature
+                          grid: true
+                          points: last
+                        tap_action:
+                          action: more-info
+                        button_action:
+                          tap_action:
+                            action: more-info
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Badkamer
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_badkamer'
+            name: Badkamer
+            button_type: name
+            show_icon: false
+            scrolling_effect: false
+            margin: 7px
+            margin_top_mobile: 22px
+            popup_mode: adaptive-dialog
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: separator
+                    name: Lampen
+                    modules:
+                      - origami_base
+                      - origami_header
+                    origami_header:
+                      weight: medium
+                      icon_size: var(--icon-size-s)
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: light.badkamer_plafond_badkamer
+                    name: Plafond
+                    icon: mdi:lightbulb
+                    modules:
+                      - origami_base
+                    button_action:
+                      tap_action:
+                        action: more-info
+                    sub_button:
+                      bottom:
+                        - entity: light.badkamer_plafond_badkamer
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                    state_content: state
+                    rows: auto
+                  - type: vertical-stack
+                    cards:
+                      - type: custom:bubble-card
+                        card_type: separator
+                        name: Klimaat
+                        modules:
+                          - origami_base
+                          - origami_header
+                        origami_header:
+                          weight: medium
+                          icon_size: var(--icon-size-2xs)
+                        sub_button:
+                          main:
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_4
+                              icon: mdi:circle
+                              show_state: true
+                              show_background: false
+                              origami_header:
+                                name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_4'), 0, '%')}
+                                color: >-
+                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: name
+                        entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_4
+                        show_icon: false
+                        show_name: false
+                        modules:
+                          - origami_base
+                          - origami_graph
+                        origami_base:
+                          frameless: true
+                        origami_graph:
+                          entities:
+                            - sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_4
+                          color: temperature
+                          grid: true
+                          points: last
+                        tap_action:
+                          action: more-info
+                        button_action:
+                          tap_action:
+                            action: more-info
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Hal
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_hal'
+            name: Hal
+            button_type: name
+            show_icon: false
+            scrolling_effect: false
+            margin: 7px
+            margin_top_mobile: 22px
+            popup_mode: adaptive-dialog
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: separator
+                    name: Lampen
+                    modules:
+                      - origami_base
+                      - origami_header
+                    origami_header:
+                      weight: medium
+                      icon_size: var(--icon-size-s)
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: light.hal
+                    name: Hal
+                    icon: mdi:lightbulb
+                    modules:
+                      - origami_base
+                    button_action:
+                      tap_action:
+                        action: more-info
+                    sub_button:
+                      bottom:
+                        - entity: light.hal
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                    state_content: state
+                    rows: auto
+                  - type: vertical-stack
+                    cards:
+                      - type: custom:bubble-card
+                        card_type: separator
+                        name: Klimaat
+                        modules:
+                          - origami_base
+                          - origami_header
+                        origami_header:
+                          weight: medium
+                          icon_size: var(--icon-size-2xs)
+                        sub_button:
+                          main:
+                            - entity: sensor.klimaatsensor_hal_temperature
+                              icon: mdi:circle
+                              show_state: true
+                              show_background: false
+                              origami_header:
+                                name: ${num(state, 1)}° / ${num(states('sensor.klimaatsensor_hal_humidity'), 0, '%')}
+                                color: >-
+                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: name
+                        entity: sensor.klimaatsensor_hal_temperature
+                        show_icon: false
+                        show_name: false
+                        modules:
+                          - origami_base
+                          - origami_graph
+                        origami_base:
+                          frameless: true
+                        origami_graph:
+                          entities:
+                            - sensor.klimaatsensor_hal_temperature
+                          color: temperature
+                          grid: true
+                          points: last
+                        tap_action:
+                          action: more-info
+                        button_action:
+                          tap_action:
+                            action: more-info
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Balkon
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_balkon'
+            name: Balkon
+            button_type: name
+            show_icon: false
+            scrolling_effect: false
+            margin: 7px
+            margin_top_mobile: 22px
+            popup_mode: adaptive-dialog
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: separator
+                    name: Lampen
+                    modules:
+                      - origami_base
+                      - origami_header
+                    origami_header:
+                      weight: medium
+                      icon_size: var(--icon-size-s)
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: switch
+                    entity: light.lsc_power_strip_eu_excl_power_meter_socket_4
+                    name: Balkonlicht
+                    icon: mdi:lightbulb
+                    modules:
+                      - origami_base
+                    button_action:
+                      tap_action:
+                        action: more-info
+                    sub_button:
+                      bottom:
+                        - entity: light.lsc_power_strip_eu_excl_power_meter_socket_4
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                    state_content: state
+                    rows: auto
+                  - type: vertical-stack
+                    cards:
+                      - type: custom:bubble-card
+                        card_type: separator
+                        name: Klimaat
+                        modules:
+                          - origami_base
+                          - origami_header
+                        origami_header:
+                          weight: medium
+                          icon_size: var(--icon-size-2xs)
+                        sub_button:
+                          main:
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                              icon: mdi:circle
+                              show_state: true
+                              show_background: false
+                              origami_header:
+                                name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity'), 0, '%')}
+                                color: >-
+                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: name
+                        entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                        show_icon: false
+                        show_name: false
+                        modules:
+                          - origami_base
+                          - origami_graph
+                        origami_base:
+                          frameless: true
+                        origami_graph:
+                          entities:
+                            - sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                          color: temperature
+                          grid: true
+                          points: last
+                        tap_action:
+                          action: more-info
+                        button_action:
+                          tap_action:
+                            action: more-info
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Eetkamer
+          # No devices yet. Add blocks here when that changes, as in the other rooms.
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_eetkamer'
+            name: Eetkamer
+            button_type: name
+            show_icon: false
+            scrolling_effect: false
+            margin: 7px
+            margin_top_mobile: 22px
+            popup_mode: adaptive-dialog
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: markdown
+                    content: Nog geen apparaten in de Eetkamer.
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Favorieten
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_favorites'
+            name: Favorieten
+            button_type: name
+            show_header: true
+            show_icon: false
+            show_previous_button: false
+            popup_mode: adaptive-dialog
+            scrolling_effect: false
+            with_bottom_offset: true
+            margin: 7px
+            margin_top_mobile: 22px
+            modules:
+              - origami_base
+              - origami_popup
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: sub-buttons
+                    modules:
+                      - origami_base
+                      - origami_tiles
+                    origami_tiles:
+                      layout: list
+                      sign: open
+                    sub_button:
+                      bottom:
+                        - name: Muziek
+                          icon: mdi:speaker
+                          tap_action:
+                            action: navigate
+                            navigation_path: '#popup_music'
+                        # While the TV is off, the row turns it on. Once it is on, the row opens the TV pop-up.
+                        - entity: media_player.woonkamer_shield_tv
+                          name: TV
+                          icon: mdi:television
+                          tap_action:
+                            action: perform-action
+                            perform_action: media_player.turn_on
+                            target:
+                              entity_id: media_player.woonkamer_shield_tv
+                          visibility:
+                            - condition: state
+                              entity: media_player.woonkamer_shield_tv
+                              state: ['off', standby, unavailable, unknown]
+                        - entity: media_player.woonkamer_shield_tv
+                          name: TV
+                          icon: mdi:television
+                          state_content: source
+                          tap_action:
+                            action: navigate
+                            navigation_path: '#popup_tv'
+                          visibility:
+                            - condition: state
+                              entity: media_player.woonkamer_shield_tv
+                              state_not: ['off', standby, unavailable, unknown]
+                        - name: Lampen
+                          icon: mdi:lightbulb
+                          tap_action:
+                            action: navigate
+                            navigation_path: '#popup_lights'
+                        - name: Server
+                          icon: mdi:server
+                          tap_action:
+                            action: navigate
+                            navigation_path: '#popup_server'
+                        - entity: sensor.washing_machine_state
+                          name: Wasmachine
+                          icon: mdi:washing-machine
+                          tap_action:
+                            action: more-info
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Muziek
+          # Needs the dropdown helper "Selected speaker" (input_select.selected_speaker),
+          # the template number "Group volume" (number.group_volume) and the scripts
+          # "Playback" and "Set group volume". The options of the dropdown are the speakers:
+          # media_player.shield and media_player.chrome. Change them there and in the chips below.
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_music'
+            name: ''
+            button_type: name
+            show_header: true
+            show_icon: false
+            scrolling_effect: false
+            margin: 7px
+            margin_top_mobile: 0px
+            popup_mode: adaptive-dialog
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            origami_base:
+              animate: true
+            origami_popup:
+              gap: var(--ha-space-4)
+              art: ${states('input_select.selected_speaker')}
+              value_style: chip
+              value_position: beside
+            sub_button:
+              main:
+                # The speaker that the pop-up shows
+                - entity: input_select.selected_speaker
+                  sub_button_type: select
+                  show_icon: false
+                # A chip for another speaker that plays on its own, so a tap shows it in the pop-up
+                - entity: media_player.shield
+                  icon: mdi:circle
+                  show_name: false
+                  show_background: true
+                  origami_popup:
+                    name: '${name(entity)}'
+                    color: var(--media-color)
+                    hidden: >-
+                      ${(() => { const sel = states('input_select.selected_speaker');
+                      const lead = (hass.states[sel]?.attributes?.group_members ?? [sel])[0];
+                      return (hass.states['input_select.selected_speaker']?.attributes?.options ?? []).find((s) => s !== lead
+                      && (hass.states[s]?.attributes?.group_members ?? [s])[0] === s && states(s) === 'playing'); })() !== entity}
+                  tap_action:
+                    action: perform-action
+                    perform_action: input_select.select_option
+                    target:
+                      entity_id: input_select.selected_speaker
+                    data:
+                      option: media_player.shield
+                - entity: media_player.chrome
+                  icon: mdi:circle
+                  show_name: false
+                  show_background: true
+                  origami_popup:
+                    name: '${name(entity)}'
+                    color: var(--media-color)
+                    hidden: >-
+                      ${(() => { const sel = states('input_select.selected_speaker');
+                      const lead = (hass.states[sel]?.attributes?.group_members ?? [sel])[0];
+                      return (hass.states['input_select.selected_speaker']?.attributes?.options ?? []).find((s) => s !== lead
+                      && (hass.states[s]?.attributes?.group_members ?? [s])[0] === s && states(s) === 'playing'); })() !== entity}
+                  tap_action:
+                    action: perform-action
+                    perform_action: input_select.select_option
+                    target:
+                      entity_id: input_select.selected_speaker
+                    data:
+                      option: media_player.chrome
+              bottom: []
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: media-player
+                    button_type: state
+                    entity: input_select.selected_speaker
+                    icon: mdi:music-note
+                    name: >-
+                      ${(p => !p || ['unavailable', 'unknown'].includes(p.state) ? 'Niet beschikbaar' : 'Niets speelt')(
+                      hass.states[(s => hass.states[s]?.attributes?.group_members?.[0] ?? s)(states('input_select.selected_speaker'))])}
+                    modules:
+                      - origami_base
+                      - origami_media
+                      - '!default'
+                    show_icon: false
+                    scrolling_effect: true
+                    cover_background: false
+                    tap_action:
+                      action: none
+                    button_action:
+                      tap_action:
+                        action: none
+                    hide:
+                      power_button: true
+                      previous_button: true
+                      next_button: true
+                      volume_button: true
+                      play_pause_button: true
+                    origami_base:
+                      frameless: true
+                    origami_media:
+                      cover: above
+                      leader: ${(s => hass.states[s]?.attributes?.group_members?.[0] ?? s)(states('input_select.selected_speaker'))}
+                      state: >-
+                        ${(p => !p || ['unavailable', 'unknown'].includes(p.state) ? 'Niet beschikbaar' : '')(
+                        hass.states[(s => hass.states[s]?.attributes?.group_members?.[0] ?? s)(states('input_select.selected_speaker'))])}
+                      icons:
+                        idle: mdi:music-note-off
+                        'on': mdi:music-note-off
+                        'off': mdi:music-note-off
+                        unavailable: mdi:speaker-off
+                      icon_color:
+                        idle: var(--disabled-color)
+                        'on': var(--disabled-color)
+                        'off': var(--disabled-color)
+                        unavailable: var(--disabled-color)
+                    rows: auto
+                    sub_button:
+                      bottom_layout: rows
+                      main: []
+                      bottom:
+                        - name: Playback
+                          group:
+                            - icon: mdi:shuffle-variant
+                              sub_button_type: default
+                              origami_base:
+                                dot: >-
+                                  ${(p => ['playing', 'paused'].includes(p?.state) && p.attributes.shuffle ===
+                                  true)(hass.states[states('input_select.selected_speaker')])}
+                                disabled: >-
+                                  ${(p => !['playing', 'paused'].includes(p?.state) || p.attributes.shuffle ===
+                                  undefined)(hass.states[states('input_select.selected_speaker')])}
+                              tap_action:
+                                action: perform-action
+                                perform_action: script.playback
+                                data:
+                                  speaker: input_select.selected_speaker
+                                  command: shuffle
+                            - icon: mdi:skip-previous
+                              sub_button_type: default
+                              origami_base:
+                                disabled: >-
+                                  ${(p => /radio/i.test(p?.attributes?.media_content_id ?? '') || !['playing', 'paused'].includes(p?.state))(
+                                  hass.states[states('input_select.selected_speaker')])}
+                              tap_action:
+                                action: perform-action
+                                perform_action: script.playback
+                                data:
+                                  speaker: input_select.selected_speaker
+                                  command: previous_track
+                            - icon: mdi:play
+                              sub_button_type: default
+                              css_class: play
+                              origami_base:
+                                icon: "${states(states('input_select.selected_speaker')) === 'playing' ? 'mdi:pause' : ''}"
+                                disabled: ${!['playing', 'paused'].includes(states(states('input_select.selected_speaker')))}
+                              tap_action:
+                                action: perform-action
+                                perform_action: script.playback
+                                data:
+                                  speaker: input_select.selected_speaker
+                                  command: play_pause
+                            - icon: mdi:skip-next
+                              sub_button_type: default
+                              origami_base:
+                                disabled: ${!['playing', 'paused'].includes(states(states('input_select.selected_speaker')))}
+                              tap_action:
+                                action: perform-action
+                                perform_action: script.playback
+                                data:
+                                  speaker: input_select.selected_speaker
+                                  command: next_track
+                    styles: |-
+                      .bubble-sub-button-container .bubble-sub-button {
+                        --bubble-sub-button-height: var(--control-height-sm);
+                      }
+                      ha-card .bubble-sub-button-bottom-container {
+                        margin-bottom: var(--ha-space-2) !important;
+                      }
+                      ha-card .bubble-name-container {
+                        margin-inline-end: var(--org-gap) !important;
+                      }
+                  # The volume of the selected speaker
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: number.group_volume
+                    name: ''
+                    show_name: false
+                    show_icon: false
+                    show_state: false
+                    scrolling_effect: false
+                    slider_value_position: right
+                    slider_live_update: false
+                    tap_action:
+                      action: none
+                    button_action:
+                      tap_action:
+                        action: none
+                    modules:
+                      - origami_base
+                      - origami_slider
+                    sub_button:
+                      main: []
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- TV
+          # The Shield as the TV. The app buttons use the names of the TV's sources:
+          # check source_list of media_player.woonkamer_shield_tv under Developer Tools, States.
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_tv'
+            name: TV
+            button_type: name
+            show_icon: false
+            margin_top_mobile: 72px
+            popup_mode: adaptive-dialog
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            origami_popup:
+              art: media_player.woonkamer_shield_tv
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: media-player
+                    button_type: state
+                    entity: media_player.woonkamer_shield_tv
+                    name: TV
+                    icon: mdi:television
+                    modules:
+                      - origami_base
+                      - origami_media
+                      - '!default'
+                    origami_media:
+                      layout: tv
+                      cover: icon background
+                      cover_mix: 20
+                      cover_blur: true
+                    origami_base:
+                      words:
+                        'Android TV Launcher': Launcher
+                        'Google Cast': Cast
+                    scrolling_effect: false
+                    slider_live_update: false
+                    cover_background: false
+                    hide:
+                      power_button: true
+                      previous_button: true
+                      next_button: true
+                      volume_button: true
+                      play_pause_button: true
+                    tap_action:
+                      action: more-info
+                    button_action:
+                      tap_action:
+                        action: more-info
+                    sub_button:
+                      bottom_layout: rows
+                      main:
+                        - icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: media_player.toggle
+                            target:
+                              entity_id: media_player.woonkamer_shield_tv
+                      bottom:
+                        - entity: media_player.woonkamer_shield_tv
+                          sub_button_type: slider
+                          always_visible: true
+                    rows: auto
+                  # The volume in steps: one press is one step of the TV
+                  - type: custom:bubble-card
+                    card_type: sub-buttons
+                    modules:
+                      - origami_base
+                      - origami_button
+                    origami_button:
+                      segmented: true
+                      icon_size: var(--icon-size-m)
+                      padding: var(--ha-space-2) 0 var(--ha-space-2) 0
+                    sub_button:
+                      main: []
+                      bottom:
+                        - name: Volume
+                          group:
+                            - name: Zachter
+                              icon: mdi:minus
+                              tap_action:
+                                action: perform-action
+                                perform_action: media_player.volume_down
+                                target:
+                                  entity_id: media_player.woonkamer_shield_tv
+                            - name: >-
+                                {% set s = 'media_player.woonkamer_shield_tv' %}{{ '–' if states(s) in ['unavailable', 'unknown', 'off']
+                                else '' if state_attr(s, 'is_volume_muted')
+                                else ((state_attr(s, 'volume_level') | float(0)) * 100) | round(0) | int }}
+                              icon: >-
+                                {% set s = 'media_player.woonkamer_shield_tv' %}{{ 'mdi:volume-off' if states(s) not in ['unavailable', 'unknown', 'off']
+                                and state_attr(s, 'is_volume_muted') else '' }}
+                              show_name: true
+                              tap_action:
+                                action: perform-action
+                                perform_action: media_player.volume_mute
+                                target:
+                                  entity_id: media_player.woonkamer_shield_tv
+                                data:
+                                  is_volume_muted: true
+                              hold_action:
+                                action: perform-action
+                                perform_action: media_player.volume_mute
+                                target:
+                                  entity_id: media_player.woonkamer_shield_tv
+                                data:
+                                  is_volume_muted: false
+                            - name: Harder
+                              icon: mdi:plus
+                              tap_action:
+                                action: perform-action
+                                perform_action: media_player.volume_up
+                                target:
+                                  entity_id: media_player.woonkamer_shield_tv
+                  # The app buttons scroll sideways. Match the source names to the TV's source_list.
+                  - type: custom:bubble-card
+                    card_type: sub-buttons
+                    modules:
+                      - origami_base
+                      - origami_button
+                    origami_button:
+                      scroll: true
+                      active_style: toggle
+                    sub_button:
+                      main: []
+                      bottom:
+                        - name: Netflix
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: media_player.select_source
+                            target:
+                              entity_id: media_player.woonkamer_shield_tv
+                            data:
+                              source: Netflix
+                        - name: YouTube
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: media_player.select_source
+                            target:
+                              entity_id: media_player.woonkamer_shield_tv
+                            data:
+                              source: YouTube
+                        - name: Disney+
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: media_player.select_source
+                            target:
+                              entity_id: media_player.woonkamer_shield_tv
+                            data:
+                              source: Disney+
+                        - name: Spotify
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: media_player.select_source
+                            target:
+                              entity_id: media_player.woonkamer_shield_tv
+                            data:
+                              source: Spotify
+                        - name: Jellyfin
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: media_player.select_source
+                            target:
+                              entity_id: media_player.woonkamer_shield_tv
+                            data:
+                              source: Jellyfin
+                  # The remote has back and home buttons and a round pad with an OK button
+                  - type: custom:bubble-card
+                    card_type: sub-buttons
+                    modules:
+                      - origami_base
+                      - origami_button
+                    origami_button:
+                      background: false
+                      align: center
+                      icon_size: var(--icon-size-l)
+                      padding: var(--ha-space-2) 0 0 0
+                    styles: |-
+                      ha-card .bubble-sub-button-bottom-container {
+                        display: grid !important;
+                        grid-template-columns: minmax(0, 1fr) repeat(3, var(--control-height-lg)) minmax(0, 1fr);
+                        grid-template-rows: repeat(3, var(--control-height-lg));
+                        grid-template-areas: "back . up . home" ". left ok right ." ". . down . .";
+                        place-items: center;
+                      }
+                      ha-card .bubble-sub-button-bottom-container::before {
+                        content: "";
+                        grid-area: 1 / 2 / 4 / 5;
+                        place-self: stretch;
+                        border-radius: var(--radius-circle);
+                        background-color: var(--fill-subtle);
+                        box-shadow: var(--card-ring);
+                      }
+                      ha-card .bubble-sub-button-bottom-container .bubble-sub-button {
+                        width: var(--control-height) !important;
+                        height: var(--control-height) !important;
+                        padding: 0 !important;
+                        color: var(--primary-text-color) !important;
+                      }
+                      ha-card .bubble-sub-button-bottom-container .bubble-sub-button .bubble-sub-button-icon:not(.hidden) {
+                        opacity: var(--opacity-strong) !important;
+                      }
+                      ha-card .bubble-sub-button-bottom-container .bubble-sub-button:is(.back, .home) {
+                        width: var(--control-height-sm) !important;
+                        height: var(--control-height-sm) !important;
+                        border-radius: var(--ha-card-border-radius) !important;
+                        background-color: var(--fill-subtle) !important;
+                        box-shadow: var(--card-ring) !important;
+                        --org-btn-icon-size: var(--icon-size-m);
+                      }
+                      ha-card .bubble-sub-button-bottom-container .bubble-sub-button.ok {
+                        width: var(--control-height-lg) !important;
+                        height: var(--control-height-lg) !important;
+                        border-radius: var(--radius-circle) !important;
+                        background-color: var(--ha-card-background) !important;
+                        box-shadow: var(--ha-card-box-shadow) !important;
+                      }
+                      ha-card .bubble-sub-button-bottom-container .bubble-sub-button.ok .bubble-sub-button-name-container {
+                        font-size: var(--ha-font-size-m) !important;
+                        font-weight: var(--ha-font-weight-bold) !important;
+                        opacity: var(--opacity-muted) !important;
+                      }
+                      .back { grid-area: back; justify-self: start; }
+                      .home { grid-area: home; justify-self: end; }
+                      .up { grid-area: up; }
+                      .left { grid-area: left; }
+                      .ok { grid-area: ok; }
+                      .right { grid-area: right; }
+                      .down { grid-area: down; }
+                    sub_button:
+                      main: []
+                      bottom:
+                        - name: Back
+                          css_class: back
+                          icon: mdi:arrow-left
+                          tap_action:
+                            action: perform-action
+                            perform_action: remote.send_command
+                            target:
+                              entity_id: remote.woonkamer_shield_tv
+                            data:
+                              command: BACK
+                        - name: Home
+                          css_class: home
+                          icon: mdi:home
+                          tap_action:
+                            action: perform-action
+                            perform_action: remote.send_command
+                            target:
+                              entity_id: remote.woonkamer_shield_tv
+                            data:
+                              command: HOME
+                        - name: Up
+                          css_class: up
+                          icon: mdi:chevron-up
+                          tap_action:
+                            action: perform-action
+                            perform_action: remote.send_command
+                            target:
+                              entity_id: remote.woonkamer_shield_tv
+                            data:
+                              command: DPAD_UP
+                        - name: Left
+                          css_class: left
+                          icon: mdi:chevron-left
+                          tap_action:
+                            action: perform-action
+                            perform_action: remote.send_command
+                            target:
+                              entity_id: remote.woonkamer_shield_tv
+                            data:
+                              command: DPAD_LEFT
+                        - name: OK
+                          css_class: ok
+                          show_name: true
+                          tap_action:
+                            action: perform-action
+                            perform_action: remote.send_command
+                            target:
+                              entity_id: remote.woonkamer_shield_tv
+                            data:
+                              command: DPAD_CENTER
+                        - name: Right
+                          css_class: right
+                          icon: mdi:chevron-right
+                          tap_action:
+                            action: perform-action
+                            perform_action: remote.send_command
+                            target:
+                              entity_id: remote.woonkamer_shield_tv
+                            data:
+                              command: DPAD_RIGHT
+                        - name: Down
+                          css_class: down
+                          icon: mdi:chevron-down
+                          tap_action:
+                            action: perform-action
+                            perform_action: remote.send_command
+                            target:
+                              entity_id: remote.woonkamer_shield_tv
+                            data:
+                              command: DPAD_DOWN
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Lampen
+          # Needs the light group helper "Woonkamer" (light.woonkamer) with the room's lamps
+          # as members, and the Woonkamer scenes.
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_lights'
+            name: Lampen
+            show_header: true
+            popup_mode: adaptive-dialog
+            close_by_clicking_outside: true
+            scrolling_effect: false
+            margin: 7px
+            margin_top_mobile: 80px
+            button_type: name
+            show_icon: false
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            origami_popup:
+              gap: var(--ha-space-5)
+              mini_popups:
+                lamps:
+                  - type: custom:bubble-card
+                    card_type: sub-buttons
+                    modules:
+                      - origami_base
+                      - origami_slider
+                    sub_button:
+                      main: []
+                      bottom:
+                        - entity: light.woonkamer_licht_toren
+                          name: Lichttoren
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                        - entity: light.woonkamer_donut
+                          name: Donut
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                        - entity: light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm
+                          name: Tradfri globe
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                        - entity: light.bol_groot
+                          name: Bol groot
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                        - entity: light.globe_small
+                          name: Bol klein
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+                        - entity: light.woonkamer_schakelaar_groeilampen
+                          name: Groeilampen
+                          sub_button_type: slider
+                          always_visible: true
+                          allow_light_slider_to_0: true
+            sub_button:
+              main: []
+              bottom: []
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: light.woonkamer
+                    name: >-
+                      {%- set lamps = expand('light.woonkamer') -%}
+                      {%- set n = lamps | selectattr('state', 'eq', 'on') | list | count -%}
+                      {{ 'Lampen uit' if n == 0 else n ~ ' van ' ~ lamps | count ~ ' aan' }}
+                    show_icon: false
+                    state_content: >-
+                      {%- set t = states.light.woonkamer.last_changed | as_local -%}
+                      {{ 'sinds ' ~ t.strftime('%H:%M' if t.date() == now().date() else '%b %-d') }}
+                    modules:
+                      - origami_base
+                    origami_base:
+                      large: true
+                    button_action:
+                      tap_action:
+                        action: none
+                    rows: auto
+                    sub_button:
+                      bottom_layout: rows
+                      main:
+                        - icon: mdi:power
+                          show_background: true
+                          origami_base:
+                            hidden: ${states('light.woonkamer') !== 'on'}
+                          tap_action:
+                            action: perform-action
+                            perform_action: light.turn_off
+                            target:
+                              entity_id: all
+                        - icon: mdi:power
+                          show_background: true
+                          origami_base:
+                            hidden: ${states('light.woonkamer') === 'on' || (h => h >= 5 && h < 23)(new Date().getHours())}
+                          tap_action:
+                            action: perform-action
+                            perform_action: scene.turn_on
+                            target:
+                              entity_id: scene.woonkamer_nacht
+                        - icon: mdi:power
+                          show_background: true
+                          origami_base:
+                            hidden: ${states('light.woonkamer') === 'on' || (h => h < 5 || h >= 17)(new Date().getHours())}
+                          tap_action:
+                            action: perform-action
+                            perform_action: scene.turn_on
+                            target:
+                              entity_id: scene.woonkamer_ochtend
+                        - icon: mdi:power
+                          show_background: true
+                          origami_base:
+                            hidden: ${states('light.woonkamer') === 'on' || (h => h < 17 || h >= 21)(new Date().getHours())}
+                          tap_action:
+                            action: perform-action
+                            perform_action: scene.turn_on
+                            target:
+                              entity_id: scene.woonkamer_avond
+                      bottom:
+                        - name: Alle lampen
+                          group:
+                            - sub_button_type: slider
+                              always_visible: true
+                            - icon: mdi:chevron-down
+                              fill_width: false
+                              show_background: true
+                              tap_action:
+                                action: fire-dom-event
+                                mini_popup: lamps
+                  - type: custom:bubble-card
+                    card_type: sub-buttons
+                    modules:
+                      - origami_base
+                      - origami_button
+                    origami_base:
+                      frameless: true
+                    origami_button:
+                      scroll: true
+                      active: >-
+                        ${states('light.woonkamer') !== 'on' ? '' : ['scene.woonkamer_nacht', 'scene.woonkamer_ochtend',
+                        'scene.woonkamer_avond', 'scene.woonkamer_film'].reduce((last, id) => (Date.parse(states(id)) || 0) >
+                        (Date.parse(states(last)) || 0) ? id : last, '')}
+                      start: >-
+                        ${(h => h < 5 || h >= 23 ? 'nacht' : h < 17 ? 'ochtend' : h < 21 ? 'avond' : 'nacht')(new Date().getHours())}
+                    sub_button:
+                      main: []
+                      bottom:
+                        - name: Scenes
+                          group:
+                            - name: Nacht
+                              icon: mdi:weather-night
+                              css_class: nacht
+                              show_name: true
+                              content_layout: icon-top
+                              origami_button:
+                                field: 'linear-gradient(135deg, #353a4e, #606883 55%, #8f6a55)'
+                                label: 10 %
+                              tap_action:
+                                action: perform-action
+                                perform_action: scene.turn_on
+                                target:
+                                  entity_id: scene.woonkamer_nacht
+                            - name: Ochtend
+                              icon: mdi:weather-sunset-up
+                              css_class: ochtend
+                              show_name: true
+                              content_layout: icon-top
+                              origami_button:
+                                field: 'linear-gradient(135deg, #f3e6cc, #e6c68a 50%, #a9c0cc)'
+                                label: 80 %
+                              tap_action:
+                                action: perform-action
+                                perform_action: scene.turn_on
+                                target:
+                                  entity_id: scene.woonkamer_ochtend
+                            - name: Avond
+                              icon: mdi:weather-sunset-down
+                              css_class: avond
+                              show_name: true
+                              content_layout: icon-top
+                              origami_button:
+                                field: 'linear-gradient(135deg, #e6c68a, #c08470 50%, #8c7185)'
+                                label: 45 %
+                              tap_action:
+                                action: perform-action
+                                perform_action: scene.turn_on
+                                target:
+                                  entity_id: scene.woonkamer_avond
+                            - name: Film
+                              icon: mdi:movie-open-outline
+                              css_class: film
+                              show_name: true
+                              content_layout: icon-top
+                              origami_button:
+                                field: 'linear-gradient(135deg, #3a3448, #766481 50%, #a75050)'
+                                label: 20 %
+                              tap_action:
+                                action: perform-action
+                                perform_action: scene.turn_on
+                                target:
+                                  entity_id: scene.woonkamer_film
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Server
+          # Adapted to this home: HA runs on the Raspberry Pi, next to the NAS and prox1.
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#popup_server'
+            name: Server
+            show_header: true
+            popup_mode: adaptive-dialog
+            close_by_clicking_outside: true
+            scrolling_effect: false
+            margin: 7px
+            margin_top_mobile: 80px
+            button_type: name
+            show_icon: false
+            with_bottom_offset: true
+            modules:
+              - origami_base
+              - origami_popup
+            origami_popup:
+              gap: var(--ha-space-4)
+            sub_button:
+              main: []
+              bottom: []
+            cards:
+              - type: vertical-stack
+                cards:
+                  # The most urgent problem as the name, the hosts below it
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: state
+                    entity: sensor.raspberry_pi_cpu_usage
+                    icon: mdi:server
+                    name: >-
+                      {%- set c = states('sensor.raspberry_pi_cpu_usage') | float(-1) -%}
+                      {%- set r = states('sensor.raspberry_pi_memory_usage') | float(-1) -%}
+                      {%- set b = as_timestamp(states('sensor.backup_last_successful_automatic_backup'), default=none) -%}
+                      {%- set a = (now().timestamp() - b) if b is not none else 0 -%}
+                      {%- set u = states.update | selectattr('state', 'eq', 'on') | list | count -%}
+                      {%- if states('binary_sensor.nas_online') == 'off' -%}NAS offline
+                      {%- elif states('binary_sensor.prox1_online') == 'off' -%}Proxmox offline
+                      {%- elif r > 95 -%}Memory low
+                      {%- elif c > 95 -%}CPU high
+                      {%- elif a > 259200 -%}Backup due
+                      {%- elif r > 85 -%}Memory low
+                      {%- elif c > 80 -%}CPU high
+                      {%- elif c < 0 and r < 0 -%}No data
+                      {%- elif u > 0 -%}{{ u }} {{ 'update' if u == 1 else 'updates' }}
+                      {%- else -%}All good
+                      {%- endif -%}
+                    state_content: >-
+                      HA {{ states('sensor.raspberry_pi_containers_homeassistant_state') or '–' }} ·
+                      NAS {{ 'online' if states('binary_sensor.nas_online') == 'on' else 'offline' }} ·
+                      Proxmox {{ 'online' if states('binary_sensor.prox1_online') == 'on' else 'offline' }}
+                    scrolling_effect: false
+                    modules:
+                      - origami_base
+                    tap_action:
+                      action: navigate
+                      navigation_path: /config/hardware
+                    button_action:
+                      tap_action:
+                        action: navigate
+                        navigation_path: /config/hardware
+                    rows: auto
+                    sub_button:
+                      bottom_layout: rows
+                      main:
+                        - entity: sensor.raspberry_pi_cpu_usage
+                          show_name: true
+                          show_icon: false
+                          show_background: false
+                          origami_base:
+                            name: ${num(state, 0, '%') || '–'}
+                            label: CPU
+                          tap_action:
+                            action: more-info
+                        - entity: sensor.raspberry_pi_memory_usage
+                          show_name: true
+                          show_icon: false
+                          show_background: false
+                          origami_base:
+                            name: ${num(state, 0, '%') || '–'}
+                            label: RAM
+                          tap_action:
+                            action: more-info
+                  # The hosts, with their load
+                  - type: custom:bubble-card
+                    card_type: separator
+                    name: Hosts
+                    modules:
+                      - origami_base
+                      - origami_header
+                    origami_header:
+                      weight: medium
+                      icon_size: var(--icon-size-s)
+                  - type: custom:bubble-card
+                    card_type: sub-buttons
+                    modules:
+                      - origami_base
+                      - origami_tiles
+                    origami_tiles:
+                      layout: list
+                      slim: true
+                      dividers: true
+                    sub_button:
+                      main: []
+                      bottom:
+                        - entity: sensor.raspberry_pi_cpu_usage
+                          name: Raspberry Pi
+                          icon: mdi:raspberry-pi
+                          origami_tiles:
+                            state: >-
+                              ${'CPU ' + num(state, 0, '%') + ' · RAM ' + num(states('sensor.raspberry_pi_memory_usage'), 0, '%')}
+                          tap_action:
+                            action: more-info
+                        - entity: sensor.nas_cpu_usage
+                          name: NAS
+                          icon: mdi:nas
+                          origami_tiles:
+                            state: >-
+                              ${'CPU ' + num(state, 0, '%') + ' · RAM ' + num(states('sensor.nas_memory_usage'), 0, '%') +
+                              ' · ' + states('sensor.nas_running_containers') + ' containers'}
+                          tap_action:
+                            action: more-info
+                        - entity: sensor.prox1_cpu_usage
+                          name: Proxmox
+                          icon: mdi:server-network
+                          origami_tiles:
+                            state: >-
+                              ${'CPU ' + num(state, 0, '%') + ' · RAM ' + num(states('sensor.prox1_memory_usage'), 0, '%')}
+                          tap_action:
+                            action: more-info
+                  # The load of the HA host of the last day. A line turns orange from 80 % and red from 95 %.
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    entity: sensor.raspberry_pi_cpu_usage
+                    show_icon: false
+                    show_name: false
+                    modules:
+                      - origami_base
+                      - origami_graph
+                    origami_base:
+                      frameless: true
+                    origami_graph:
+                      height: 88px
+                      fill: none
+                      min: 0
+                      values: true
+                      entities:
+                        - entity: sensor.raspberry_pi_cpu_usage
+                          name: CPU
+                        - entity: sensor.raspberry_pi_memory_usage
+                          name: RAM
+                      colors:
+                        - from: 80
+                          color: orange
+                        - from: 95
+                          color: red
+                    tap_action:
+                      action: none
+                    button_action:
+                      tap_action:
+                        action: none
+                  - type: custom:bubble-card
+                    card_type: separator
+                    name: Onderhoud
+                    modules:
+                      - origami_base
+                      - origami_header
+                    origami_header:
+                      weight: medium
+                      icon_size: var(--icon-size-s)
+                    sub_button:
+                      main:
+                        - name: Logs
+                          show_name: true
+                          icon: mdi:chevron-right
+                          content_layout: icon-right
+                          show_background: false
+                          tap_action:
+                            action: navigate
+                            navigation_path: /config/logs
+                  # Updates, backups and repairs
+                  - type: custom:bubble-card
+                    card_type: sub-buttons
+                    modules:
+                      - origami_base
+                      - origami_tiles
+                    origami_tiles:
+                      layout: list
+                      slim: true
+                      dividers: true
+                    sub_button:
+                      main: []
+                      bottom:
+                        - name: Updates
+                          icon: mdi:package-up
+                          origami_tiles:
+                            state: >-
+                              ${(u => u.length === 0 ? 'Alles bijgewerkt' : u.length === 1 ?
+                              String(u[0].attributes.friendly_name ?? u[0].entity_id).replace(' Update', '') : u.length +
+                              ' beschikbaar')(Object.values(hass.states).filter((s) => s.entity_id.startsWith('update.') && s.state === 'on'))}
+                            state_color: >-
+                              ${Object.values(hass.states).some((s) => s.entity_id.startsWith('update.') && s.state === 'on') ?
+                              'var(--accent-color)' : ''}
+                          tap_action:
+                            action: navigate
+                            navigation_path: /config/updates
+                        - entity: sensor.backup_next_scheduled_automatic_backup
+                          name: Volgende backup
+                          icon: mdi:cloud-check-outline
+                          origami_tiles:
+                            state: >-
+                              ${(t => t ? t.charAt(0).toUpperCase() + t.slice(1) : '–')(ago(state))}
+                          tap_action:
+                            action: navigate
+                            navigation_path: /config/backup
+                        - name: Reparaties
+                          icon: mdi:hammer-wrench
+                          tap_action:
+                            action: navigate
+                            navigation_path: /config/repairs
+                        - name: Acties
+                          group:
+                            - entity: sensor.backup_backup_manager_state
+                              name: Back-up
+                              icon: mdi:archive-arrow-down-outline
+                              show_name: true
+                              origami_base:
+                                name: "${state === 'create_backup' ? 'Bezig' : 'Back-up'}"
+                                icon: "${state === 'create_backup' ? 'mdi:timer-sand' : ''}"
+                                'on': true
+                              tap_action:
+                                action: perform-action
+                                perform_action: backup.create_automatic
+                                confirmation:
+                                  text: Nu een backup maken?
+                            - icon: mdi:file-check-outline
+                              fill_width: false
+                              tap_action:
+                                action: perform-action
+                                perform_action: homeassistant.check_config
+                            - icon: mdi:restart
+                              fill_width: false
+                              tap_action:
+                                action: perform-action
+                                perform_action: homeassistant.restart
+                                confirmation:
+                                  text: Home Assistant herstarten?
+            grid_options:
+              columns: full
+              rows: auto
+
+          # ---------------------------------------------------------------- Menu
+          # Hides the Home Assistant header (Origami Header). Needs the extra_module_url
+          # lines from the menu's README in configuration.yaml, and a restart.
+          - type: custom:origami-header-card
+            mode: menu
+            position: top
+            layout: grid
+            all_users: true
+            buttons:
+              - name: Files
+                icon: mdi:folder-outline
+                tap_action:
+                  action: navigate
+                  navigation_path: /app/core_configurator
+              - name: Autom.
+                icon: mdi:robot-outline
+                tap_action:
+                  action: navigate
+                  navigation_path: /config/automation/dashboard
+              - name: Menu
+                icon: mdi:menu
+                special: sidebar
+              - name: Edit
+                icon: mdi:pencil-outline
+                special: edit
+            cards:
+              # The server card. Its name gives the most urgent problem, the line below it the hosts.
+              type: custom:bubble-card
+              card_type: button
+              button_type: state
+              entity: sensor.raspberry_pi_cpu_usage
+              icon: mdi:server
+              name: >-
+                {%- set c = states('sensor.raspberry_pi_cpu_usage') | float(-1) -%}
+                {%- set r = states('sensor.raspberry_pi_memory_usage') | float(-1) -%}
+                {%- set b = as_timestamp(states('sensor.backup_last_successful_automatic_backup'), default=none) -%}
+                {%- set a = (now().timestamp() - b) if b is not none else 0 -%}
+                {%- set u = states.update | selectattr('state', 'eq', 'on') | list | count -%}
+                {%- if states('binary_sensor.nas_online') == 'off' -%}NAS offline
+                {%- elif states('binary_sensor.prox1_online') == 'off' -%}Proxmox offline
+                {%- elif r > 95 -%}Memory low
+                {%- elif c > 95 -%}CPU high
+                {%- elif a > 259200 -%}Backup due
+                {%- elif r > 85 -%}Memory low
+                {%- elif c > 80 -%}CPU high
+                {%- elif c < 0 and r < 0 -%}No data
+                {%- elif u > 0 -%}{{ u }} {{ 'update' if u == 1 else 'updates' }}
+                {%- else -%}All good
+                {%- endif -%}
+              state_content: >-
+                HA {{ states('sensor.raspberry_pi_containers_homeassistant_state') or '–' }} ·
+                NAS {{ 'online' if states('binary_sensor.nas_online') == 'on' else 'offline' }} ·
+                Proxmox {{ 'online' if states('binary_sensor.prox1_online') == 'on' else 'offline' }}
+              scrolling_effect: false
+              modules:
+                - origami_base
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_server'
+              button_action:
+                tap_action:
+                  action: navigate
+                  navigation_path: '#popup_server'
+              sub_button:
+                main:
+                  - entity: sensor.raspberry_pi_cpu_usage
+                    show_name: true
+                    show_icon: false
+                    show_background: false
+                    origami_base:
+                      name: ${num(state, 0, '%') || '–'}
+                      label: CPU
+                    tap_action:
+                      action: more-info
+                  - entity: sensor.raspberry_pi_memory_usage
+                    show_name: true
+                    show_icon: false
+                    show_background: false
+                    origami_base:
+                      name: ${num(state, 0, '%') || '–'}
+                      label: RAM
+                    tap_action:
+                      action: more-info
+            css: |-
+              .scrim {
+                -webkit-backdrop-filter: blur(10px);
+                backdrop-filter: blur(10px);
+                background: var(--bubble-backdrop-background-color);
+              }
+              .sheet {
+                padding: calc(var(--ha-space-5) + var(--safe-area-inset-top, 0px)) var(--ha-space-5) var(--ha-space-6, 24px) var(--ha-space-5);
+                gap: var(--ha-space-5);
+                background: var(--popup-background);
+                box-shadow: var(--shadow-elevated);
+              }
+              .buttons {
+                gap: var(--ha-space-3);
+              }
+              .button {
+                background: none;
+                box-shadow: none;
+                padding: 0 !important;
+                gap: 12px !important;
+              }
+              .button ha-ripple {
+                display: none;
+              }
+              .sheet .buttons .button ha-icon {
+                width: 100%;
+                height: 72px;
+                border-radius: var(--radius-inner);
+                color: var(--color, var(--primary-text-color));
+                background: var(--fill-subtle);
+              }
+              .button:active ha-icon {
+                transform: scale(var(--press-scale));
+              }
+              .name {
+                display: block;
+                white-space: nowrap;
+                font-size: 13px;
+              }
+
+          # ---------------------------------------------------------------- Navigation bar
+          - type: custom:navbar-card
+            routes:
+              # Opens the music pop-up. While a speaker plays, the button is filled and counts them.
+              - label: Muziek
+                icon: mdi:speaker
+                icon_selected: mdi:speaker-play
+                selected_color: var(--state-media_player-active-color)
+                selected: "[[[ return ['media_player.shield', 'media_player.chrome'].some((id) => states[id]?.state === 'playing'); ]]]"
+                badge:
+                  show: "[[[ return ['media_player.shield', 'media_player.chrome'].some((id) => states[id]?.state === 'playing'); ]]]"
+                  count: "[[[ return ['media_player.shield', 'media_player.chrome'].filter((id) => states[id]?.state === 'playing').length; ]]]"
+                tap_action:
+                  action: navigate
+                  navigation_path: '#popup_music'
+                hold_action:
+                  action: custom-js-action
+                  code: |-
+                    [[[
+                      const speakers = ['media_player.shield', 'media_player.chrome'];
+                      const find = (state) => speakers.find((id) => states[id]?.state === state && states[id].attributes.media_title);
+                      const speaker = find('playing') ?? find('paused');
+                      const leader = states[speaker]?.attributes?.group_members?.[0];
+                      if (speaker) hass.callService('media_player', 'media_play_pause', { entity_id: states[leader] ? leader : speaker });
+                    ]]]
+              # Opens the TV pop-up, and is filled while the TV is on
+              - label: TV
+                icon: mdi:remote-tv
+                selected_color: var(--state-media_player-active-color)
+                selected: "[[[ return !['off', 'standby', 'unavailable', 'unknown'].includes(states['media_player.woonkamer_shield_tv']?.state ?? 'unknown'); ]]]"
+                tap_action:
+                  action: navigate
+                  navigation_path: '#popup_tv'
+                hold_action:
+                  action: more-info
+                  entity: media_player.woonkamer_shield_tv
+              # Opens the lights pop-up. While lights are on, the button is filled and counts them.
+              # Holding it opens a list that turns the lights off or on and sets a scene.
+              - label: Lampen
+                icon: mdi:lightbulb
+                icon_selected: mdi:lightbulb-on
+                selected_color: var(--state-light-active-color)
+                selected: "[[[ return Object.values(states).some((s) => s.entity_id.startsWith('light.') && s.state === 'on'); ]]]"
+                badge:
+                  show: "[[[ return Object.values(states).some((s) => s.entity_id.startsWith('light.') && s.state === 'on'); ]]]"
+                  count: "[[[ return Object.values(states).filter((s) => s.entity_id.startsWith('light.') && s.state === 'on' && !s.attributes.entity_id).length; ]]]"
+                tap_action:
+                  action: navigate
+                  navigation_path: '#popup_lights'
+                hold_action:
+                  action: open-popup
+                popup:
+                  - label: Alles uit
+                    icon: mdi:lightbulb-group-off-outline
+                    hidden: "[[[ return !Object.values(states).some((s) => s.entity_id.startsWith('light.') && s.state === 'on'); ]]]"
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.turn_off
+                      target:
+                        entity_id: all
+                  - label: Alles aan
+                    icon: mdi:lightbulb-group-outline
+                    hidden: "[[[ return Object.values(states).some((s) => s.entity_id.startsWith('light.') && s.state === 'on'); ]]]"
+                    tap_action:
+                      action: perform-action
+                      perform_action: light.turn_on
+                      target:
+                        entity_id: light.woonkamer
+                  - label: Avond
+                    icon: mdi:weather-sunset-down
+                    selected: >-
+                      [[[ const own = 'scene.woonkamer_avond'; const time = (id) => Date.parse(states[id]?.state) || 0;
+                      return states['light.woonkamer']?.state === 'on' && Object.keys(states).every((id) => id === own
+                      || !id.startsWith('scene.') || time(id) < time(own)); ]]]
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.woonkamer_avond
+                  - label: Film
+                    icon: mdi:theater
+                    selected: >-
+                      [[[ const own = 'scene.woonkamer_film'; const time = (id) => Date.parse(states[id]?.state) || 0;
+                      return states['light.woonkamer']?.state === 'on' && Object.keys(states).every((id) => id === own
+                      || !id.startsWith('scene.') || time(id) < time(own)); ]]]
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.woonkamer_film
+                  - label: Nacht
+                    icon: mdi:weather-night
+                    selected: >-
+                      [[[ const own = 'scene.woonkamer_nacht'; const time = (id) => Date.parse(states[id]?.state) || 0;
+                      return states['light.woonkamer']?.state === 'on' && Object.keys(states).every((id) => id === own
+                      || !id.startsWith('scene.') || time(id) < time(own)); ]]]
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.woonkamer_nacht
+              - label: Favorieten
+                icon: mdi:star
+                tap_action:
+                  action: navigate
+                  navigation_path: '#popup_favorites'
+              - label: Menu
+                icon: mdi:dots-horizontal
+                tap_action:
+                  action: fire-dom-event
+                  origami_header: toggle
+                badge:
+                  show: "[[[ return !!user?.is_admin && Object.values(states).some((s) => s.entity_id.startsWith('update.') && s.state === 'on'); ]]]"
+            media_player:
+              album_cover_background: true
+              desktop_position: bottom-center
+              show: "[[[ return !navbar.isDesktop || window.innerHeight >= 600; ]]]"
+              players:
+                # The speaker that plays music, or else one that is paused
+                - entity: |-
+                    [[[
+                      const speakers = ['media_player.shield', 'media_player.chrome'];
+                      const find = (state) => speakers.find((id) => states[id]?.state === state && states[id].attributes.media_title);
+                      const speaker = find('playing') ?? find('paused') ?? speakers[0];
+                      const leader = states[speaker]?.attributes?.group_members?.[0];
+                      return states[leader] ? leader : speaker;
+                    ]]]
+                  show: |-
+                    [[[
+                      const speakers = ['media_player.shield', 'media_player.chrome'];
+                      const find = (state) => speakers.find((id) => states[id]?.state === state && states[id].attributes.media_title);
+                      const speaker = find('playing') ?? find('paused');
+                      const grouped = (states[speaker]?.attributes?.group_members?.length ?? 0) > 1;
+                      document.documentElement.style.setProperty('--navbar-player-group', grouped ? '1' : '0');
+                      return !!speaker;
+                    ]]]
+                  subtitle: |-
+                    [[[
+                      const speakers = ['media_player.shield', 'media_player.chrome'];
+                      const find = (state) => speakers.find((id) => states[id]?.state === state && states[id].attributes.media_title);
+                      const speaker = states[find('playing') ?? find('paused')];
+                      const others = (speaker?.attributes?.group_members?.length ?? 1) - 1;
+                      const leader = states[speaker?.attributes?.group_members?.[0]] ?? speaker;
+                      return (leader?.attributes?.friendly_name ?? '') + (others > 0 ? ' +' + others : '');
+                    ]]]
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#popup_music'
+            desktop:
+              position: bottom
+              mode: docked
+              min_width: 700
+              show_labels: popup_only
+              show_popup_label_backgrounds: true
+            mobile:
+              mode: floating
+              show_labels: popup_only
+            haptic:
+              url: false
+              tap_action: true
+            layout:
+              reflect_child_state: true
+              auto_padding:
+                enabled: true
+                mobile_px: 100
+                media_player_px: 96
+            styles: |-
+              :host {
+                --navbar-badge-size: calc(var(--icon-size-m) - 2px);
+                --navbar-background-color: var(--fill-subtle);
+                --navbar-box-shadow: var(--navbar-shadow);
+                --navbar-box-shadow-mobile-floating: var(--navbar-shadow);
+                --navbar-box-shadow-desktop: var(--navbar-shadow-side, var(--navbar-shadow));
+              }
+              .navbar-card {
+                gap: var(--ha-space-2) !important;
+                padding: var(--ha-space-5) var(--ha-space-5) calc(var(--ha-space-5) + var(--safe-area-inset-bottom, 0px)) var(--ha-space-5) !important;
+                backdrop-filter: var(--blur-strong);
+                -webkit-backdrop-filter: var(--blur-strong);
+                margin-bottom: 0px !important;
+                border-radius: var(--ha-card-border-radius) var(--ha-card-border-radius) 0px 0px !important;
+                border-top: 2px solid var(--fill-strong);
+              }
+              .navbar-card.mobile,
+              .navbar-card.mobile.floating {
+                width: 100% !important;
+                border-radius: var(--ha-card-border-radius) var(--ha-card-border-radius) 0px 0px !important;
+              }
+              .navbar.mobile,
+              .navbar.mobile.floating {
+                overflow: visible !important;
+              }
+              .navbar.mobile.floating::before,
+              .navbar.desktop.bottom::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: calc(100% + var(--ha-space-10, 40px));
+                z-index: -2;
+                pointer-events: none;
+                background: linear-gradient(to top, var(--dashboard-background), var(--backdrop-background-color) 45%, transparent);
+                backdrop-filter: var(--blur-soft);
+                -webkit-backdrop-filter: var(--blur-soft);
+                -webkit-mask: linear-gradient(to top, #000 45%, transparent);
+                mask: linear-gradient(to top, #000 45%, transparent);
+              }
+              ha-ripple {
+                display: none !important;
+              }
+              .route {
+                overflow: visible;
+                border-radius: var(--ha-card-border-radius);
+                --icon-primary-color: var(--secondary-text-color);
+              }
+              .navbar-card.mobile .route {
+                height: var(--tile-size) !important;
+              }
+              .navbar-card.mobile .route .button {
+                height: 100% !important;
+              }
+              .route > .button {
+                isolation: isolate;
+                transition: scale var(--duration-fast) var(--ease-standard);
+              }
+              .route:active > .button {
+                scale: var(--press-scale);
+              }
+              .button.active {
+                color: var(--navbar-primary-color);
+                background: none !important;
+                border-radius: var(--radius-inner);
+              }
+              .button.active::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                border-radius: inherit;
+                background: var(--ha-card-background);
+                -webkit-mask: var(--b-cutout, none);
+                mask: var(--b-cutout, none);
+                animation: navbar-fade-in var(--duration-normal) var(--ease-standard);
+              }
+              .route > .button {
+                --b-size: var(--navbar-badge-size);
+                --b-gap: 3px;
+                --b-out: 3px;
+                --b-x: calc(100% - var(--b-size) / 2 + var(--b-out));
+                --b-y: calc(var(--b-size) / 2 - var(--b-out));
+                --b-reach: calc(var(--b-size) / 2 + var(--b-gap));
+              }
+              .route > .button:not(.active) {
+                --b-x: calc(50% + var(--navbar-route-icon-size) / 2);
+                --b-y: calc(50% - var(--navbar-route-icon-size) / 2);
+              }
+              .route > .button:has(.badge:not(.with-counter)) {
+                --b-size: var(--dot-size);
+              }
+              .route > .button:has(.badge) {
+                --b-cutout: radial-gradient(circle at var(--b-x) var(--b-y),
+                  #0000 var(--b-reach), #000 calc(var(--b-reach) + .5px));
+              }
+              .route > .button:not(.active):has(.badge) > .icon {
+                -webkit-mask: radial-gradient(circle at 100% 0, #0000 var(--b-reach), #000 calc(var(--b-reach) + .5px));
+                mask: radial-gradient(circle at 100% 0, #0000 var(--b-reach), #000 calc(var(--b-reach) + .5px));
+              }
+              .route .badge {
+                width: var(--b-size) !important;
+                height: var(--b-size) !important;
+                min-width: 0 !important;
+                padding: 0 !important;
+                left: calc(var(--b-x) - var(--b-size) / 2) !important;
+                top: calc(var(--b-y) - var(--b-size) / 2) !important;
+                right: auto !important;
+                border-radius: var(--radius-circle) !important;
+                background: var(--navbar-primary-color) !important;
+                color: var(--text-color-active) !important;
+                font-size: calc(var(--b-size) * .55) !important;
+                font-weight: var(--ha-font-weight-bold) !important;
+                line-height: 1 !important;
+                font-variant-numeric: tabular-nums;
+                animation: navbar-badge-in var(--duration-normal) var(--ease-standard);
+              }
+              @keyframes navbar-badge-in {
+                from { scale: .4; opacity: 0; }
+              }
+              @keyframes navbar-fade-in {
+                from { opacity: 0; }
+              }
+              @media (prefers-reduced-motion: reduce) {
+                .route .badge,
+                .button.active::before { animation: none; }
+                .route:active > .button { scale: none; }
+              }
+              .navbar-popup-backdrop {
+                background: transparent !important;
+                backdrop-filter: var(--blur-strong);
+                -webkit-backdrop-filter: var(--blur-strong);
+              }
+              .popup-item {
+                background-color: var(--ha-card-background);
+                box-shadow: var(--ha-card-box-shadow);
+                border-radius: var(--ha-card-border-radius) !important;
+              }
+              .popup-item .button {
+                box-sizing: border-box;
+                background: transparent !important;
+                box-shadow: none !important;
+              }
+              .navbar-popup.mobile .popup-item .button {
+                width: 70px !important;
+                height: 60px !important;
+              }
+              .label {
+                padding: 0px 0px 0px var(--ha-space-4) !important;
+                font-size: var(--ha-font-size-m) !important;
+                font-weight: var(--ha-font-weight-bold) !important;
+              }
+              .navbar-popup.mobile .popup-item.label-right .label {
+                padding: 0px var(--ha-space-4) 0px 0px !important;
+              }
+              .popup-item.active {
+                --icon-primary-color: var(--state-light-active-color);
+                background-color: color-mix(in srgb, var(--state-light-active-color) var(--tint-strength), var(--ha-card-background)) !important;
+              }
+              .popup-item.active .button {
+                color: inherit !important;
+              }
+              .navbar.mobile {
+                gap: var(--ha-space-3) !important;
+              }
+              .media-player {
+                --navbar-primary-color: var(--state-media_player-active-color);
+                --player-pad: var(--ha-space-4);
+                background: var(--ha-card-background) !important;
+                box-shadow: var(--shadow-elevated) !important;
+                border-radius: var(--ha-card-border-radius) !important;
+                padding: var(--player-pad) !important;
+                gap: var(--ha-space-4) !important;
+              }
+              .media-player.mobile {
+                width: auto !important;
+                align-self: stretch !important;
+                margin: 0 var(--view-bleed) 0 var(--view-bleed) !important;
+              }
+              .media-player-image,
+              .media-player-info {
+                position: relative;
+              }
+              .media-player .media-player-bg {
+                -webkit-mask: linear-gradient(to right, #000, transparent 55%);
+                mask: linear-gradient(to right, #000, transparent 55%);
+              }
+              .media-player .media-player-info {
+                padding-inline-end: var(--ha-space-10, 40px);
+              }
+              .media-player .media-player-title,
+              .media-player .media-player-artist {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis !important;
+              }
+              .media-player-image {
+                width: var(--tile-size) !important;
+                height: var(--tile-size) !important;
+                margin: 0 !important;
+                border-radius: var(--radius-inner) !important;
+              }
+              .media-player-icon-fallback {
+                color: var(--state-media_player-active-color);
+                --icon-primary-color: currentColor;
+                background: var(--tint) !important;
+              }
+              .media-player-title {
+                font-size: var(--ha-font-size-m) !important;
+                font-weight: var(--ha-font-weight-bold) !important;
+                line-height: var(--ha-line-height-normal);
+                margin-bottom: var(--ha-space-1);
+              }
+              .media-player-artist {
+                font-size: var(--ha-font-size-s) !important;
+                font-weight: var(--ha-font-weight-medium) !important;
+                color: var(--secondary-text-color) !important;
+                line-height: var(--ha-line-height-normal);
+              }
+              .media-player .media-player-progress-bar {
+                height: 2px;
+                background: var(--fill-strong);
+              }
+              .navbar-icon-button.media-player-button {
+                width: var(--control-height-icon) !important;
+                height: var(--control-height-icon) !important;
+                flex-shrink: 0;
+                color: var(--secondary-text-color);
+                --icon-primary-color: currentColor;
+              }
+              .navbar-icon-button.media-player-button-play-pause {
+                background: var(--fill-active) !important;
+                color: var(--text-color-active) !important;
+              }
+              .media-player {
+                --g-on: var(--navbar-player-group, 0);
+                --g-size: var(--navbar-badge-size);
+                --g-gap: 3px;
+                --g-out: 3px;
+                --g-reach: calc(var(--g-size) / 2 + var(--g-gap));
+                --g-x: calc(100% - var(--g-size) / 2 + var(--g-out));
+                --g-y: calc(50% - var(--tile-size) / 2 - var(--g-out));
+              }
+              .media-player-track > .media-player:not(:first-child) {
+                --g-on: 0;
+              }
+              .media-player::before,
+              .media-player::after {
+                content: "";
+                position: absolute;
+                z-index: 2;
+                width: var(--g-size);
+                height: var(--g-size);
+                inset-inline-start: calc(var(--player-pad) + var(--tile-size) - var(--g-size) + var(--g-out));
+                top: calc(50% - var(--tile-size) / 2 - var(--g-out));
+                scale: var(--g-on);
+                transition: scale var(--duration-normal) var(--ease-standard);
+                pointer-events: none;
+              }
+              .media-player-image {
+                -webkit-mask: radial-gradient(circle at var(--g-x) var(--g-y),
+                  #0000 calc(var(--g-reach) * var(--g-on)), #000 calc((var(--g-reach) + .5px) * var(--g-on)));
+                mask: radial-gradient(circle at var(--g-x) var(--g-y),
+                  #0000 calc(var(--g-reach) * var(--g-on)), #000 calc((var(--g-reach) + .5px) * var(--g-on)));
+              }
+              .media-player::before {
+                border-radius: var(--radius-circle);
+                background: var(--navbar-primary-color);
+              }
+              .media-player::after {
+                background: var(--text-color-active);
+                -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.59,13.41C11,13.8 11,14.44 10.59,14.83C10.2,15.22 9.56,15.22 9.17,14.83C7.22,12.88 7.22,9.71 9.17,7.76V7.76L12.71,4.22C14.66,2.27 17.83,2.27 19.78,4.22C21.73,6.17 21.73,9.34 19.78,11.29L18.29,12.78C18.3,11.96 18.17,11.14 17.89,10.36L18.36,9.88C19.54,8.71 19.54,6.81 18.36,5.64C17.19,4.46 15.29,4.46 14.12,5.64L10.59,9.17C9.41,10.34 9.41,12.24 10.59,13.41M13.41,9.17C13.8,8.78 14.44,8.78 14.83,9.17C16.78,11.12 16.78,14.29 14.83,16.24V16.24L11.29,19.78C9.34,21.73 6.17,21.73 4.22,19.78C2.27,17.83 2.27,14.66 4.22,12.71L5.71,11.22C5.7,12.04 5.83,12.86 6.11,13.65L5.64,14.12C4.46,15.29 4.46,17.19 5.64,18.36C6.81,19.54 8.71,19.54 9.88,18.36L13.41,14.83C14.59,13.66 14.59,11.76 13.41,10.59C13,10.2 13,9.56 13.41,9.17Z'/%3E%3C/svg%3E") center / calc(var(--g-size) * .625) no-repeat;
+                mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.59,13.41C11,13.8 11,14.44 10.59,14.83C10.2,15.22 9.56,15.22 9.17,14.83C7.22,12.88 7.22,9.71 9.17,7.76V7.76L12.71,4.22C14.66,2.27 17.83,2.27 19.78,4.22C21.73,6.17 21.73,9.34 19.78,11.29L18.29,12.78C18.3,11.96 18.17,11.14 17.89,10.36L18.36,9.88C19.54,8.71 19.54,6.81 18.36,5.64C17.19,4.46 15.29,4.46 14.12,5.64L10.59,9.17C9.41,10.34 9.41,12.24 10.59,13.41M13.41,9.17C13.8,8.78 14.44,8.78 14.83,9.17C16.78,11.12 16.78,14.29 14.83,16.24V16.24L11.29,19.78C9.34,21.73 6.17,21.73 4.22,19.78C2.27,17.83 2.27,14.66 4.22,12.71L5.71,11.22C5.7,12.04 5.83,12.86 6.11,13.65L5.64,14.12C4.46,15.29 4.46,17.19 5.64,18.36C6.81,19.54 8.71,19.54 9.88,18.36L13.41,14.83C14.59,13.66 14.59,11.76 13.41,10.59C13,10.2 13,9.56 13.41,9.17Z'/%3E%3C/svg%3E") center / calc(var(--g-size) * .625) no-repeat;
+              }
+              .media-player-carousel {
+                --shadow-room: var(--ha-space-10, 40px);
+              }
+              .media-player-carousel.mobile {
+                --shadow-room: var(--view-bleed);
+                width: auto !important;
+                align-self: stretch !important;
+                margin: 0px !important;
+              }
+              .media-player-carousel .media-player-viewport {
+                overflow: visible;
+                overflow-x: clip;
+              }
+              @supports not (overflow: clip) {
+                .media-player-carousel .media-player-viewport {
+                  clip-path: inset(-100vh 0);
+                }
+              }
+              .media-player-carousel .media-player {
+                box-sizing: border-box;
+                flex: 0 0 calc(100% - 2 * var(--shadow-room)) !important;
+                width: auto !important;
+                margin: 0 var(--shadow-room) !important;
+              }
+              .media-player-dots {
+                order: -1;
+                position: relative;
+                z-index: 1;
+                padding: 0 0 var(--ha-space-2) 0 !important;
+                gap: 6px !important;
+              }
+              .media-player-dot {
+                background: var(--disabled-color) !important;
+                transform: none !important;
+              }
+              .media-player-dot.active {
+                background: var(--fill-active) !important;
+              }
+              .media-player:dir(rtl) {
+                --g-x: calc(var(--g-size) / 2 - var(--g-out));
+              }
+              .media-player:dir(rtl) .media-player-bg {
+                -webkit-mask: linear-gradient(to left, #000, transparent 55%);
+                mask: linear-gradient(to left, #000, transparent 55%);
+              }
+              .media-player:dir(rtl) .media-player-progress-bar-fill {
+                transform-origin: right;
+              }
+              .navbar.desktop.bottom {
+                --navbar-column: min(var(--column-max-width, 500px), 100% - 2 * var(--view-bleed));
+                --navbar-route-icon-size: var(--icon-size-m);
+                gap: var(--ha-space-3) !important;
+                pointer-events: none;
+              }
+              .navbar.desktop.bottom > * {
+                pointer-events: auto;
+              }
+              .navbar-card.desktop.bottom {
+                width: calc(var(--navbar-column) + 2 * var(--view-bleed)) !important;
+                justify-content: space-between !important;
+              }
+              .navbar-card.desktop.bottom .route {
+                width: 100% !important;
+                height: var(--tile-size) !important;
+              }
+              .navbar-card.desktop.bottom .route .button {
+                height: 100% !important;
+              }
+              .navbar.desktop.bottom > .media-player {
+                width: var(--navbar-column) !important;
+                max-width: none !important;
+              }
+              .navbar.desktop.bottom > .media-player-carousel {
+                width: calc(var(--navbar-column) + 2 * var(--shadow-room)) !important;
+                max-width: none !important;
+              }
+              .navbar.desktop.bottom > .media-player-carousel,
+              .navbar.desktop.bottom > .media-player-carousel .media-player-viewport {
+                pointer-events: none;
+              }
+              .navbar.desktop.bottom > .media-player-carousel .media-player {
+                pointer-events: auto;
+              }
