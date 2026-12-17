@@ -2,8 +2,8 @@
 # Needs: Origami theme + font, Bubble Card 3.4+ with Bubble Card Tools and the Origami modules
 # (Base, Popup, Header, Tiles, Button, Slider, Media, Graph), Origami Notifications,
 # Origami Weather, Origami Header, Navbar Card.
-# Helpers to create first (see chat): light group "Woonkamer" (light.woonkamer),
-# dropdown "Selected speaker" (input_select.selected_speaker), template number "Group volume"
+# Helpers to create first (see chat): dropdown "Selected speaker" (input_select.selected_speaker),
+# template number "Group volume"
 # (number.group_volume), scripts "Playback" and "Set group volume", and the Woonkamer scenes.
 views:
   - type: sections
@@ -404,7 +404,7 @@ views:
           - type: custom:bubble-card
             card_type: button
             button_type: name
-            entity: light.woonkamer_licht_toren
+            entity: light.bol_groot
             name: Woonkamer
             icon: mdi:sofa
             modules:
@@ -426,19 +426,14 @@ views:
                 - icon: mdi:chevron-right
                   origami_base:
                     icon: >-
-                      ${!['off', 'standby', 'unavailable', 'unknown'].includes(states('media_player.woonkamer_shield_tv')) ? 'mdi:television'
-                      : states('media_player.shield') === 'playing' ? 'mdi:music-note' : 'mdi:chevron-right'}
+                      ${!['off', 'standby', 'unavailable', 'unknown'].includes(states('media_player.woonkamer_shield_tv'))
+                      ? 'mdi:television' : 'mdi:chevron-right'}
               bottom:
                 - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
                   icon: mdi:circle
                   origami_base:
                     color: >-
-                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                 - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
                   show_icon: false
                   origami_base:
@@ -475,12 +470,7 @@ views:
                   icon: mdi:circle
                   origami_base:
                     color: >-
-                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                 - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_2
                   show_icon: false
                   origami_base:
@@ -517,12 +507,7 @@ views:
                   icon: mdi:circle
                   origami_base:
                     color: >-
-                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                 - entity: sensor.slaapkamer_klimaat_sensor_slaapkamer_temperature
                   show_icon: false
                   origami_base:
@@ -559,12 +544,7 @@ views:
                   icon: mdi:circle
                   origami_base:
                     color: >-
-                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                 - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_5
                   show_icon: false
                   origami_base:
@@ -601,12 +581,7 @@ views:
                   icon: mdi:circle
                   origami_base:
                     color: >-
-                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                 - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_4
                   show_icon: false
                   origami_base:
@@ -643,12 +618,7 @@ views:
                   icon: mdi:circle
                   origami_base:
                     color: >-
-                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                 - entity: sensor.klimaatsensor_hal_temperature
                   show_icon: false
                   origami_base:
@@ -685,12 +655,7 @@ views:
                   icon: mdi:circle
                   origami_base:
                     color: >-
-                      ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                      [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                      [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                      [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                      .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                      (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                      ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                 - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
                   show_icon: false
                   origami_base:
@@ -737,103 +702,6 @@ views:
             modules:
               - origami_base
               - origami_popup
-            origami_popup:
-              mini_popups:
-                # The arrow beside All opens a row for each lamp
-                lamps:
-                  - type: custom:bubble-card
-                    card_type: sub-buttons
-                    modules:
-                      - origami_slider
-                    sub_button:
-                      main: []
-                      bottom:
-                        - entity: light.woonkamer_licht_toren
-                          name: Lichttoren
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-                        - entity: light.woonkamer_donut
-                          name: Donut
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-                        - entity: light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm
-                          name: Tradfri globe
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-                        - entity: light.bol_groot
-                          name: Bol groot
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-                        - entity: light.globe_small
-                          name: Bol klein
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-                        - entity: light.woonkamer_schakelaar_groeilampen
-                          name: Groeilampen
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-                # The palette on All opens the scenes
-                scenes:
-                  width: fit-content
-                  frameless: true
-                  cards:
-                    - type: custom:bubble-card
-                      card_type: sub-buttons
-                      modules:
-                        - origami_base
-                        - origami_button
-                      origami_button:
-                        columns: 1
-                        icon_size: var(--icon-size-xs)
-                        active: >-
-                          ${(() => {
-                            const lamps = hass.states['light.woonkamer'];
-                            const since = lamps?.state === 'on' ? Date.parse(lamps.last_changed) - 10000 : Infinity;
-                            return ['scene.woonkamer_nacht', 'scene.woonkamer_ochtend', 'scene.woonkamer_avond', 'scene.woonkamer_film']
-                              .filter((id) => Date.parse(states(id)) >= since)
-                              .sort((a, b) => Date.parse(states(b)) - Date.parse(states(a)))[0] ?? '';
-                          })()}
-                      sub_button:
-                        main: []
-                        bottom:
-                          - name: Ochtend
-                            icon: mdi:weather-sunset-up
-                            show_name: true
-                            tap_action:
-                              action: perform-action
-                              perform_action: scene.turn_on
-                              target:
-                                entity_id: scene.woonkamer_ochtend
-                          - name: Avond
-                            icon: mdi:weather-sunset-down
-                            show_name: true
-                            tap_action:
-                              action: perform-action
-                              perform_action: scene.turn_on
-                              target:
-                                entity_id: scene.woonkamer_avond
-                          - name: Film
-                            icon: mdi:movie-open-outline
-                            show_name: true
-                            tap_action:
-                              action: perform-action
-                              perform_action: scene.turn_on
-                              target:
-                                entity_id: scene.woonkamer_film
-                          - name: Nacht
-                            icon: mdi:weather-night
-                            show_name: true
-                            tap_action:
-                              action: perform-action
-                              perform_action: scene.turn_on
-                              target:
-                                entity_id: scene.woonkamer_nacht
             cards:
               - type: vertical-stack
                 cards:
@@ -892,7 +760,7 @@ views:
                           sub_button_type: slider
                           always_visible: true
                     rows: auto
-                  # Lights: the header counts the lamps of the group that are on, and opens the lights pop-up
+                  # Lights: the header counts the lamps that are on, and opens the lights pop-up
                   - type: vertical-stack
                     cards:
                       - type: custom:bubble-card
@@ -906,7 +774,7 @@ views:
                           icon_size: var(--icon-size-s)
                         sub_button:
                           main:
-                            - entity: light.woonkamer
+                            - name: Lampen
                               icon: mdi:chevron-right
                               show_name: true
                               content_layout: icon-right
@@ -914,45 +782,160 @@ views:
                               origami_header:
                                 name: >-
                                   ${(ids => (n => n ? n + ' of ' + ids.length + ' aan' : 'Alles uit')(ids.filter((id) =>
-                                  states(id) === 'on').length))(attr.entity_id ?? [])}
+                                  states(id) === 'on').length))(['light.bol_groot', 'light.globe_small', 'light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm', 'light.woonkamer_donut', 'light.woonkamer_licht_toren'])}
                               tap_action:
                                 action: navigate
                                 navigation_path: '#popup_lights'
                       - type: custom:bubble-card
                         card_type: button
                         button_type: switch
-                        entity: light.woonkamer
-                        name: Alles
-                        icon: mdi:lightbulb-multiple
+                        entity: light.bol_groot
+                        name: Bol groot
+                        icon: mdi:lightbulb
                         modules:
                           - origami_base
+                        origami_base:
+                          compact: true
+                          tile: true
                         button_action:
                           tap_action:
+                            action: toggle
+                          hold_action:
                             action: more-info
                         sub_button:
-                          bottom_layout: rows
                           main:
-                            - icon: mdi:palette-outline
-                              tap_action:
-                                action: fire-dom-event
-                                mini_popup: scenes
-                            - icon: mdi:power
+                            - entity: light.bol_groot
+                              icon: mdi:power
                               show_background: true
                               tap_action:
                                 action: toggle
-                          bottom:
-                            - name: Alle lampen
-                              group:
-                                - sub_button_type: slider
-                                  always_visible: true
-                                - icon: mdi:chevron-down
-                                  fill_width: false
-                                  show_background: true
-                                  tap_action:
-                                    action: fire-dom-event
-                                    mini_popup: lamps
-                        state_content: state
-                        rows: auto
+                            - entity: light.bol_groot
+                              sub_button_type: slider
+                              always_visible: true
+                              allow_light_slider_to_0: true
+                              visibility: >-
+                                ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.bol_groot']?.attributes?.supported_color_modes ?? [])}
+                        rows: 1
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: switch
+                        entity: light.globe_small
+                        name: Bol klein
+                        icon: mdi:lightbulb
+                        modules:
+                          - origami_base
+                        origami_base:
+                          compact: true
+                          tile: true
+                        button_action:
+                          tap_action:
+                            action: toggle
+                          hold_action:
+                            action: more-info
+                        sub_button:
+                          main:
+                            - entity: light.globe_small
+                              icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
+                            - entity: light.globe_small
+                              sub_button_type: slider
+                              always_visible: true
+                              allow_light_slider_to_0: true
+                              visibility: >-
+                                ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.globe_small']?.attributes?.supported_color_modes ?? [])}
+                        rows: 1
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: switch
+                        entity: light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm
+                        name: Koffietafel
+                        icon: mdi:lightbulb
+                        modules:
+                          - origami_base
+                        origami_base:
+                          compact: true
+                          tile: true
+                        button_action:
+                          tap_action:
+                            action: toggle
+                          hold_action:
+                            action: more-info
+                        sub_button:
+                          main:
+                            - entity: light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm
+                              icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
+                            - entity: light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm
+                              sub_button_type: slider
+                              always_visible: true
+                              allow_light_slider_to_0: true
+                              visibility: >-
+                                ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm']?.attributes?.supported_color_modes ?? [])}
+                        rows: 1
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: switch
+                        entity: light.woonkamer_donut
+                        name: Donut
+                        icon: mdi:lightbulb
+                        modules:
+                          - origami_base
+                        origami_base:
+                          compact: true
+                          tile: true
+                        button_action:
+                          tap_action:
+                            action: toggle
+                          hold_action:
+                            action: more-info
+                        sub_button:
+                          main:
+                            - entity: light.woonkamer_donut
+                              icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
+                            - entity: light.woonkamer_donut
+                              sub_button_type: slider
+                              always_visible: true
+                              allow_light_slider_to_0: true
+                              visibility: >-
+                                ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.woonkamer_donut']?.attributes?.supported_color_modes ?? [])}
+                        rows: 1
+                      - type: custom:bubble-card
+                        card_type: button
+                        button_type: switch
+                        entity: light.woonkamer_licht_toren
+                        name: Lichttoren
+                        icon: mdi:lamp
+                        modules:
+                          - origami_base
+                        origami_base:
+                          compact: true
+                          tile: true
+                        button_action:
+                          tap_action:
+                            action: toggle
+                          hold_action:
+                            action: more-info
+                        sub_button:
+                          main:
+                            - entity: light.woonkamer_licht_toren
+                              icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
+                            - entity: light.woonkamer_licht_toren
+                              sub_button_type: slider
+                              always_visible: true
+                              allow_light_slider_to_0: true
+                              visibility: >-
+                                ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.woonkamer_licht_toren']?.attributes?.supported_color_modes ?? [])}
+                        rows: 1
                   # Climate: the header shows the temperature and the humidity
                   - type: vertical-stack
                     cards:
@@ -974,12 +957,7 @@ views:
                               origami_header:
                                 name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity'), 0, '%')}
                                 color: >-
-                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                                  ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                       - type: custom:bubble-card
                         card_type: button
                         button_type: name
@@ -1042,14 +1020,18 @@ views:
                           show_name: true
                           origami_button:
                             disabled: >-
-                              ${['light.woonkamer', 'media_player.woonkamer_shield_tv', 'switch.woonkamer_groeilampen_muur']
+                              ${['light.bol_groot', 'light.globe_small', 'light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm', 'light.woonkamer_donut', 'light.woonkamer_licht_toren'], 'media_player.woonkamer_shield_tv', 'switch.woonkamer_groeilampen_muur']
                               .every((id) => ['off', 'standby', 'unavailable', 'unknown'].includes(states(id)))}
                           tap_action:
                             action: perform-action
                             perform_action: homeassistant.turn_off
                             target:
                               entity_id:
-                                - light.woonkamer
+                                - light.bol_groot
+                                - light.globe_small
+                                - light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm
+                                - light.woonkamer_donut
+                                - light.woonkamer_licht_toren
                                 - media_player.woonkamer_shield_tv
                                 - switch.woonkamer_groeilampen_muur
             grid_options:
@@ -1122,17 +1104,28 @@ views:
                         icon: mdi:lightbulb
                         modules:
                           - origami_base
+                        origami_base:
+                          compact: true
+                          tile: true
                         button_action:
                           tap_action:
+                            action: toggle
+                          hold_action:
                             action: more-info
                         sub_button:
-                          bottom:
+                          main:
+                            - entity: light.kajplats_e27_cws_globe_1055lm
+                              icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
                             - entity: light.kajplats_e27_cws_globe_1055lm
                               sub_button_type: slider
                               always_visible: true
                               allow_light_slider_to_0: true
-                        state_content: state
-                        rows: auto
+                              visibility: >-
+                                ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.kajplats_e27_cws_globe_1055lm']?.attributes?.supported_color_modes ?? [])}
+                        rows: 1
                   # Plugs
                   - type: custom:bubble-card
                     card_type: button
@@ -1212,12 +1205,7 @@ views:
                               origami_header:
                                 name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_2'), 0, '%')}
                                 color: >-
-                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                                  ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                       - type: custom:bubble-card
                         card_type: button
                         button_type: name
@@ -1279,17 +1267,28 @@ views:
                     icon: mdi:lightbulb
                     modules:
                       - origami_base
+                    origami_base:
+                      compact: true
+                      tile: true
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
-                      bottom:
+                      main:
+                        - entity: light.slaapkamer
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
                         - entity: light.slaapkamer
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
-                    state_content: state
-                    rows: auto
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.slaapkamer']?.attributes?.supported_color_modes ?? [])}
+                    rows: 1
                   - type: custom:bubble-card
                     card_type: button
                     button_type: switch
@@ -1298,17 +1297,28 @@ views:
                     icon: mdi:lamp
                     modules:
                       - origami_base
+                    origami_base:
+                      compact: true
+                      tile: true
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
-                      bottom:
+                      main:
+                        - entity: light.slaapkamer_zoutlamp
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
                         - entity: light.slaapkamer_zoutlamp
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
-                    state_content: state
-                    rows: auto
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.slaapkamer_zoutlamp']?.attributes?.supported_color_modes ?? [])}
+                    rows: 1
                   - type: vertical-stack
                     cards:
                       - type: custom:bubble-card
@@ -1329,12 +1339,7 @@ views:
                               origami_header:
                                 name: ${num(state, 1)}° / ${num(states('sensor.slaapkamer_klimaat_sensor_slaapkamer_humidity'), 0, '%')}
                                 color: >-
-                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                                  ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                       - type: custom:bubble-card
                         card_type: button
                         button_type: name
@@ -1396,17 +1401,28 @@ views:
                     icon: mdi:desk-lamp
                     modules:
                       - origami_base
+                    origami_base:
+                      compact: true
+                      tile: true
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
-                      bottom:
+                      main:
+                        - entity: light.bureaulamp
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
                         - entity: light.bureaulamp
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
-                    state_content: state
-                    rows: auto
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.bureaulamp']?.attributes?.supported_color_modes ?? [])}
+                    rows: 1
                   - type: custom:bubble-card
                     card_type: button
                     button_type: switch
@@ -1415,17 +1431,28 @@ views:
                     icon: mdi:floor-lamp
                     modules:
                       - origami_base
+                    origami_base:
+                      compact: true
+                      tile: true
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
-                      bottom:
+                      main:
+                        - entity: light.werkkamer_lelijke_lamp
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
                         - entity: light.werkkamer_lelijke_lamp
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
-                    state_content: state
-                    rows: auto
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.werkkamer_lelijke_lamp']?.attributes?.supported_color_modes ?? [])}
+                    rows: 1
                   - type: vertical-stack
                     cards:
                       - type: custom:bubble-card
@@ -1446,12 +1473,7 @@ views:
                               origami_header:
                                 name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_5'), 0, '%')}
                                 color: >-
-                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                                  ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                       - type: custom:bubble-card
                         card_type: button
                         button_type: name
@@ -1513,17 +1535,28 @@ views:
                     icon: mdi:lightbulb
                     modules:
                       - origami_base
+                    origami_base:
+                      compact: true
+                      tile: true
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
-                      bottom:
+                      main:
+                        - entity: light.badkamer_plafond_badkamer
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
                         - entity: light.badkamer_plafond_badkamer
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
-                    state_content: state
-                    rows: auto
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.badkamer_plafond_badkamer']?.attributes?.supported_color_modes ?? [])}
+                    rows: 1
                   - type: vertical-stack
                     cards:
                       - type: custom:bubble-card
@@ -1544,12 +1577,7 @@ views:
                               origami_header:
                                 name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_4'), 0, '%')}
                                 color: >-
-                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                                  ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                       - type: custom:bubble-card
                         card_type: button
                         button_type: name
@@ -1611,17 +1639,28 @@ views:
                     icon: mdi:lightbulb
                     modules:
                       - origami_base
+                    origami_base:
+                      compact: true
+                      tile: true
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
-                      bottom:
+                      main:
+                        - entity: light.hal
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
                         - entity: light.hal
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
-                    state_content: state
-                    rows: auto
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.hal']?.attributes?.supported_color_modes ?? [])}
+                    rows: 1
                   - type: vertical-stack
                     cards:
                       - type: custom:bubble-card
@@ -1642,12 +1681,7 @@ views:
                               origami_header:
                                 name: ${num(state, 1)}° / ${num(states('sensor.klimaatsensor_hal_humidity'), 0, '%')}
                                 color: >-
-                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                                  ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                       - type: custom:bubble-card
                         card_type: button
                         button_type: name
@@ -1709,17 +1743,28 @@ views:
                     icon: mdi:lightbulb
                     modules:
                       - origami_base
+                    origami_base:
+                      compact: true
+                      tile: true
                     button_action:
                       tap_action:
+                        action: toggle
+                      hold_action:
                         action: more-info
                     sub_button:
-                      bottom:
+                      main:
+                        - entity: light.lsc_power_strip_eu_excl_power_meter_socket_4
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
                         - entity: light.lsc_power_strip_eu_excl_power_meter_socket_4
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
-                    state_content: state
-                    rows: auto
+                          visibility: >-
+                            ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.lsc_power_strip_eu_excl_power_meter_socket_4']?.attributes?.supported_color_modes ?? [])}
+                    rows: 1
                   - type: vertical-stack
                     cards:
                       - type: custom:bubble-card
@@ -1740,12 +1785,7 @@ views:
                               origami_header:
                                 name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity'), 0, '%')}
                                 color: >-
-                                  ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
-                                  [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
-                                  [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
-                                  [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
-                                  .find(([top]) => t <= top)?.[1] ?? 'transparent')
-                                  (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+                                  ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                       - type: custom:bubble-card
                         card_type: button
                         button_type: name
@@ -2404,8 +2444,9 @@ views:
               rows: auto
 
           # ---------------------------------------------------------------- Lampen
-          # Needs the light group helper "Woonkamer" (light.woonkamer) with the room's lamps
-          # as members, and the Woonkamer scenes.
+          # Every light in one list, without a light group. Opens from the navigation
+          # bar and Favorieten. Each row toggles on tap; the slider only shows for
+          # lights that support brightness. The scenes row highlights the last scene.
           - type: custom:bubble-card
             card_type: pop-up
             hash: '#popup_lights'
@@ -2424,122 +2465,29 @@ views:
               - origami_popup
             origami_popup:
               gap: var(--ha-space-5)
-              mini_popups:
-                lamps:
-                  - type: custom:bubble-card
-                    card_type: sub-buttons
-                    modules:
-                      - origami_base
-                      - origami_slider
-                    sub_button:
-                      main: []
-                      bottom:
-                        - entity: light.woonkamer_licht_toren
-                          name: Lichttoren
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-                        - entity: light.woonkamer_donut
-                          name: Donut
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-                        - entity: light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm
-                          name: Tradfri globe
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-                        - entity: light.bol_groot
-                          name: Bol groot
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-                        - entity: light.globe_small
-                          name: Bol klein
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-                        - entity: light.woonkamer_schakelaar_groeilampen
-                          name: Groeilampen
-                          sub_button_type: slider
-                          always_visible: true
-                          allow_light_slider_to_0: true
-            sub_button:
-              main: []
-              bottom: []
             cards:
               - type: vertical-stack
                 cards:
                   - type: custom:bubble-card
-                    card_type: button
-                    button_type: state
-                    entity: light.woonkamer
-                    name: >-
-                      {%- set lamps = expand('light.woonkamer') -%}
-                      {%- set n = lamps | selectattr('state', 'eq', 'on') | list | count -%}
-                      {{ 'Lampen uit' if n == 0 else n ~ ' van ' ~ lamps | count ~ ' aan' }}
-                    show_icon: false
-                    state_content: >-
-                      {%- set t = states.light.woonkamer.last_changed | as_local -%}
-                      {{ 'sinds ' ~ t.strftime('%H:%M' if t.date() == now().date() else '%b %-d') }}
+                    card_type: separator
+                    name: Alle lampen
                     modules:
                       - origami_base
-                    origami_base:
-                      large: true
-                    button_action:
-                      tap_action:
-                        action: none
-                    rows: auto
+                      - origami_header
+                    origami_header:
+                      weight: medium
+                      icon_size: var(--icon-size-s)
                     sub_button:
-                      bottom_layout: rows
                       main:
-                        - icon: mdi:power
-                          show_background: true
-                          origami_base:
-                            hidden: ${states('light.woonkamer') !== 'on'}
-                          tap_action:
-                            action: perform-action
-                            perform_action: light.turn_off
-                            target:
-                              entity_id: all
-                        - icon: mdi:power
-                          show_background: true
-                          origami_base:
-                            hidden: ${states('light.woonkamer') === 'on' || (h => h >= 5 && h < 23)(new Date().getHours())}
-                          tap_action:
-                            action: perform-action
-                            perform_action: scene.turn_on
-                            target:
-                              entity_id: scene.woonkamer_nacht
-                        - icon: mdi:power
-                          show_background: true
-                          origami_base:
-                            hidden: ${states('light.woonkamer') === 'on' || (h => h < 5 || h >= 17)(new Date().getHours())}
-                          tap_action:
-                            action: perform-action
-                            perform_action: scene.turn_on
-                            target:
-                              entity_id: scene.woonkamer_ochtend
-                        - icon: mdi:power
-                          show_background: true
-                          origami_base:
-                            hidden: ${states('light.woonkamer') === 'on' || (h => h < 17 || h >= 21)(new Date().getHours())}
-                          tap_action:
-                            action: perform-action
-                            perform_action: scene.turn_on
-                            target:
-                              entity_id: scene.woonkamer_avond
-                      bottom:
-                        - name: Alle lampen
-                          group:
-                            - sub_button_type: slider
-                              always_visible: true
-                            - icon: mdi:chevron-down
-                              fill_width: false
-                              show_background: true
-                              tap_action:
-                                action: fire-dom-event
-                                mini_popup: lamps
+                        - name: Alles
+                          icon: mdi:lightbulb-group
+                          show_name: true
+                          content_layout: icon-right
+                          show_background: false
+                          origami_header:
+                            name: >-
+                              ${(ids => (n => n ? n + ' van ' + ids.length + ' aan' : 'Alles uit')(ids.filter((id) =>
+                              states(id) === 'on').length))(['light.bol_groot', 'light.globe_small', 'light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm', 'light.woonkamer_donut', 'light.woonkamer_licht_toren'])}
                   - type: custom:bubble-card
                     card_type: sub-buttons
                     modules:
@@ -2550,7 +2498,7 @@ views:
                     origami_button:
                       scroll: true
                       active: >-
-                        ${states('light.woonkamer') !== 'on' ? '' : ['scene.woonkamer_nacht', 'scene.woonkamer_ochtend',
+                        ${!(['light.bol_groot', 'light.globe_small', 'light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm', 'light.woonkamer_donut', 'light.woonkamer_licht_toren']).some((id) => states(id) === 'on') ? '' : ['scene.woonkamer_nacht', 'scene.woonkamer_ochtend',
                         'scene.woonkamer_avond', 'scene.woonkamer_film'].reduce((last, id) => (Date.parse(states(id)) || 0) >
                         (Date.parse(states(last)) || 0) ? id : last, '')}
                       start: >-
@@ -2612,6 +2560,53 @@ views:
                                 perform_action: scene.turn_on
                                 target:
                                   entity_id: scene.woonkamer_film
+                  # One row per light: a tap toggles, the power button toggles, and the
+                  # slider only shows for lights that support brightness.
+                  - type: custom:auto-entities
+                    show_empty: false
+                    card:
+                      type: grid
+                      columns: 1
+                      grid_options:
+                        columns: full
+                    card_param: cards
+                    sort:
+                      method: name
+                      ignore_case: true
+                    filter:
+                      include:
+                        - domain: light
+                          options:
+                            type: custom:bubble-card
+                            card_type: button
+                            button_type: switch
+                            entity: this.entity_id
+                            modules:
+                              - origami_base
+                            origami_base:
+                              compact: true
+                              tile: true
+                            button_action:
+                              tap_action:
+                                action: toggle
+                              hold_action:
+                                action: more-info
+                            sub_button:
+                              main:
+                                - entity: this.entity_id
+                                  icon: mdi:power
+                                  show_background: true
+                                  tap_action:
+                                    action: toggle
+                                - entity: this.entity_id
+                                  sub_button_type: slider
+                                  always_visible: true
+                                  allow_light_slider_to_0: true
+                                  visibility: >-
+                                    ${(m => m.some((c) => c !== 'onoff'))(hass.states['this.entity_id']?.attributes?.supported_color_modes ?? [])}
+                            rows: 1
+                      exclude:
+                        - entity_id: light.woonkamer
             grid_options:
               columns: full
               rows: auto
@@ -3060,12 +3055,12 @@ views:
                       action: perform-action
                       perform_action: light.turn_on
                       target:
-                        entity_id: light.woonkamer
+                        entity_id: all
                   - label: Avond
                     icon: mdi:weather-sunset-down
                     selected: >-
                       [[[ const own = 'scene.woonkamer_avond'; const time = (id) => Date.parse(states[id]?.state) || 0;
-                      return states['light.woonkamer']?.state === 'on' && Object.keys(states).every((id) => id === own
+                      return ['light.bol_groot', 'light.globe_small', 'light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm', 'light.woonkamer_donut', 'light.woonkamer_licht_toren'].some((id) => states[id]?.state === 'on') && Object.keys(states).every((id) => id === own
                       || !id.startsWith('scene.') || time(id) < time(own)); ]]]
                     tap_action:
                       action: perform-action
@@ -3076,7 +3071,7 @@ views:
                     icon: mdi:theater
                     selected: >-
                       [[[ const own = 'scene.woonkamer_film'; const time = (id) => Date.parse(states[id]?.state) || 0;
-                      return states['light.woonkamer']?.state === 'on' && Object.keys(states).every((id) => id === own
+                      return ['light.bol_groot', 'light.globe_small', 'light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm', 'light.woonkamer_donut', 'light.woonkamer_licht_toren'].some((id) => states[id]?.state === 'on') && Object.keys(states).every((id) => id === own
                       || !id.startsWith('scene.') || time(id) < time(own)); ]]]
                     tap_action:
                       action: perform-action
@@ -3087,7 +3082,7 @@ views:
                     icon: mdi:weather-night
                     selected: >-
                       [[[ const own = 'scene.woonkamer_nacht'; const time = (id) => Date.parse(states[id]?.state) || 0;
-                      return states['light.woonkamer']?.state === 'on' && Object.keys(states).every((id) => id === own
+                      return ['light.bol_groot', 'light.globe_small', 'light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm', 'light.woonkamer_donut', 'light.woonkamer_licht_toren'].some((id) => states[id]?.state === 'on') && Object.keys(states).every((id) => id === own
                       || !id.startsWith('scene.') || time(id) < time(own)); ]]]
                     tap_action:
                       action: perform-action
