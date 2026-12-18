@@ -2720,232 +2720,26 @@ views:
               main: []
               bottom: []
             cards:
+            cards:
               - type: vertical-stack
                 cards:
-                  # The most urgent problem as the name, the hosts below it
-                  - type: custom:bubble-card
-                    card_type: button
-                    button_type: state
-                    entity: sensor.raspberry_pi_cpu_usage
-                    icon: mdi:server
-                    name: >-
-                      {%- set c = states('sensor.raspberry_pi_cpu_usage') | float(-1) -%}
-                      {%- set r = states('sensor.raspberry_pi_memory_usage') | float(-1) -%}
-                      {%- set b = as_timestamp(states('sensor.backup_last_successful_automatic_backup'), default=none) -%}
-                      {%- set a = (now().timestamp() - b) if b is not none else 0 -%}
-                      {%- set u = states.update | selectattr('state', 'eq', 'on') | list | count -%}
-                      {%- if states('binary_sensor.nas_online') == 'off' -%}NAS offline
-                      {%- elif states('binary_sensor.prox1_online') == 'off' -%}Proxmox offline
-                      {%- elif r > 95 -%}Memory low
-                      {%- elif c > 95 -%}CPU high
-                      {%- elif a > 259200 -%}Backup due
-                      {%- elif r > 85 -%}Memory low
-                      {%- elif c > 80 -%}CPU high
-                      {%- elif c < 0 and r < 0 -%}No data
-                      {%- elif u > 0 -%}{{ u }} {{ 'update' if u == 1 else 'updates' }}
-                      {%- else -%}All good
-                      {%- endif -%}
-                    state_content: >-
-                      HA {{ states('sensor.raspberry_pi_containers_homeassistant_state') or '–' }} ·
-                      NAS {{ 'online' if states('binary_sensor.nas_online') == 'on' else 'offline' }} ·
-                      Proxmox {{ 'online' if states('binary_sensor.prox1_online') == 'on' else 'offline' }}
-                    scrolling_effect: false
-                    modules:
-                      - origami_base
-                    tap_action:
-                      action: navigate
-                      navigation_path: /config/hardware
-                    button_action:
-                      tap_action:
-                        action: navigate
-                        navigation_path: /config/hardware
-                    rows: auto
-                    sub_button:
-                      bottom_layout: rows
-                      main:
-                        - entity: sensor.raspberry_pi_cpu_usage
-                          show_name: true
-                          show_icon: false
-                          show_background: false
-                          origami_base:
-                            name: ${num(state, 0, '%') || '–'}
-                            label: CPU
-                          tap_action:
-                            action: more-info
-                        - entity: sensor.raspberry_pi_memory_usage
-                          show_name: true
-                          show_icon: false
-                          show_background: false
-                          origami_base:
-                            name: ${num(state, 0, '%') || '–'}
-                            label: RAM
-                          tap_action:
-                            action: more-info
-                  # The hosts, with their load
-                  - type: custom:bubble-card
-                    card_type: separator
-                    name: Hosts
-                    modules:
-                      - origami_base
-                      - origami_header
-                    origami_header:
-                      weight: medium
-                      icon_size: var(--icon-size-s)
-                  - type: custom:bubble-card
-                    card_type: sub-buttons
-                    modules:
-                      - origami_base
-                      - origami_tiles
-                    origami_tiles:
-                      layout: list
-                      slim: true
-                      dividers: true
-                    sub_button:
-                      main: []
-                      bottom:
-                        - entity: sensor.raspberry_pi_cpu_usage
-                          name: Raspberry Pi
-                          icon: mdi:raspberry-pi
-                          origami_tiles:
-                            state: >-
-                              ${'CPU ' + num(state, 0, '%') + ' · RAM ' + num(states('sensor.raspberry_pi_memory_usage'), 0, '%')}
-                          tap_action:
-                            action: more-info
-                        - entity: sensor.nas_cpu_usage
-                          name: NAS
-                          icon: mdi:nas
-                          origami_tiles:
-                            state: >-
-                              ${'CPU ' + num(state, 0, '%') + ' · RAM ' + num(states('sensor.nas_memory_usage'), 0, '%') +
-                              ' · ' + states('sensor.nas_running_containers') + ' containers'}
-                          tap_action:
-                            action: more-info
-                        - entity: sensor.prox1_cpu_usage
-                          name: Proxmox
-                          icon: mdi:server-network
-                          origami_tiles:
-                            state: >-
-                              ${'CPU ' + num(state, 0, '%') + ' · RAM ' + num(states('sensor.prox1_memory_usage'), 0, '%')}
-                          tap_action:
-                            action: more-info
-                  # The load of the HA host of the last day. A line turns orange from 80 % and red from 95 %.
-                  - type: custom:bubble-card
-                    card_type: button
-                    button_type: name
-                    entity: sensor.raspberry_pi_cpu_usage
-                    show_icon: false
-                    show_name: false
-                    modules:
-                      - origami_base
-                      - origami_graph
-                    origami_base:
-                      frameless: true
-                    origami_graph:
-                      height: 88px
-                      fill: none
-                      min: 0
-                      values: true
-                      entities:
-                        - entity: sensor.raspberry_pi_cpu_usage
-                          name: CPU
-                        - entity: sensor.raspberry_pi_memory_usage
-                          name: RAM
-                      colors:
-                        - from: 80
-                          color: orange
-                        - from: 95
-                          color: red
-                    tap_action:
-                      action: none
-                    button_action:
-                      tap_action:
-                        action: none
-                  - type: custom:bubble-card
-                    card_type: separator
-                    name: Onderhoud
-                    modules:
-                      - origami_base
-                      - origami_header
-                    origami_header:
-                      weight: medium
-                      icon_size: var(--icon-size-s)
-                    sub_button:
-                      main:
-                        - name: Logs
-                          show_name: true
-                          icon: mdi:chevron-right
-                          content_layout: icon-right
-                          show_background: false
-                          tap_action:
-                            action: navigate
-                            navigation_path: /config/logs
-                  # Updates, backups and repairs
-                  - type: custom:bubble-card
-                    card_type: sub-buttons
-                    modules:
-                      - origami_base
-                      - origami_tiles
-                    origami_tiles:
-                      layout: list
-                      slim: true
-                      dividers: true
-                    sub_button:
-                      main: []
-                      bottom:
-                        - name: Updates
-                          icon: mdi:package-up
-                          origami_tiles:
-                            state: >-
-                              ${(u => u.length === 0 ? 'Alles bijgewerkt' : u.length === 1 ?
-                              String(u[0].attributes.friendly_name ?? u[0].entity_id).replace(' Update', '') : u.length +
-                              ' beschikbaar')(Object.values(hass.states).filter((s) => s.entity_id.startsWith('update.') && s.state === 'on'))}
-                            state_color: >-
-                              ${Object.values(hass.states).some((s) => s.entity_id.startsWith('update.') && s.state === 'on') ?
-                              'var(--accent-color)' : ''}
-                          tap_action:
-                            action: navigate
-                            navigation_path: /config/updates
-                        - entity: sensor.backup_next_scheduled_automatic_backup
-                          name: Volgende backup
-                          icon: mdi:cloud-check-outline
-                          origami_tiles:
-                            state: >-
-                              ${(t => t ? t.charAt(0).toUpperCase() + t.slice(1) : '–')(ago(state))}
-                          tap_action:
-                            action: navigate
-                            navigation_path: /config/backup
-                        - name: Reparaties
-                          icon: mdi:hammer-wrench
-                          tap_action:
-                            action: navigate
-                            navigation_path: /config/repairs
-                        - name: Acties
-                          group:
-                            - entity: sensor.backup_backup_manager_state
-                              name: Back-up
-                              icon: mdi:archive-arrow-down-outline
-                              show_name: true
-                              origami_base:
-                                name: "${state === 'create_backup' ? 'Bezig' : 'Back-up'}"
-                                icon: "${state === 'create_backup' ? 'mdi:timer-sand' : ''}"
-                                'on': true
-                              tap_action:
-                                action: perform-action
-                                perform_action: backup.create_automatic
-                                confirmation:
-                                  text: Nu een backup maken?
-                            - icon: mdi:file-check-outline
-                              fill_width: false
-                              tap_action:
-                                action: perform-action
-                                perform_action: homeassistant.check_config
-                            - icon: mdi:restart
-                              fill_width: false
-                              tap_action:
-                                action: perform-action
-                                perform_action: homeassistant.restart
-                                confirmation:
-                                  text: Home Assistant herstarten?
+                  - show_environments: true
+                    show_vulnerabilities: false
+                    show_stacks: false
+                    show_containers: false
+                    show_updates: false
+                    show_schedules: false
+                    environment_mode: standard
+                    align_columns: true
+                    type: custom:dockhand-overview-card
+                    exclude_device_ids:
+                      - d0388120439c7f99a933629a2f5f7d37
+                  - sort_by: name
+                    type: custom:dockhand-stacks-card
+                    exclude_device_ids:
+                      - d0388120439c7f99a933629a2f5f7d37
+                    group_by: environment
+                  - type: custom:dockhand-updates-card
             grid_options:
               columns: full
               rows: auto
