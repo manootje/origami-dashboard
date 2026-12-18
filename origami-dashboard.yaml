@@ -393,7 +393,7 @@ views:
                   origami_header:
                     name: >-
                       ${(t => t.length ? num(t.reduce((a, b) => a + b, 0) / t.length, 0) + '°' : '–')(
-                      ['sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature', 'sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_2',
+                      ['sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_2',
                       'sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_3', 'sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_4',
                       'sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_5', 'sensor.slaapkamer_klimaat_sensor_slaapkamer_temperature',
                       'sensor.klimaatsensor_hal_temperature']
@@ -429,16 +429,16 @@ views:
                       ${!['off', 'standby', 'unavailable', 'unknown'].includes(states('media_player.woonkamer_shield_tv'))
                       ? 'mdi:television' : 'mdi:chevron-right'}
               bottom:
-                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_3
                   icon: mdi:circle
                   origami_base:
                     color: >-
                       ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
-                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_3
                   show_icon: false
                   origami_base:
                     name: ${num(state, 0)}° |
-                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity
+                - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_3
                   show_icon: false
                   origami_base:
                     name: ${num(state, 0, '%')}
@@ -805,17 +805,23 @@ views:
                         sub_button:
                           main:
                             - entity: light.bol_groot
-                              icon: mdi:power
-                              show_background: true
-                              tap_action:
-                                action: toggle
-                            - entity: light.bol_groot
                               sub_button_type: slider
                               always_visible: true
                               allow_light_slider_to_0: true
                               visibility: >-
                                 ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.bol_groot']?.attributes?.supported_color_modes ?? [])}
-                        rows: 1
+                            - entity: light.bol_groot
+                              icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
+                          rows: 1
+                        styles: |-
+                          ha-card .bubble-sub-button-slider-1 {
+                            flex: 1 1 auto !important;
+                            width: auto !important;
+                            max-width: none !important;
+                          }
                       - type: custom:bubble-card
                         card_type: button
                         button_type: switch
@@ -835,17 +841,23 @@ views:
                         sub_button:
                           main:
                             - entity: light.globe_small
-                              icon: mdi:power
-                              show_background: true
-                              tap_action:
-                                action: toggle
-                            - entity: light.globe_small
                               sub_button_type: slider
                               always_visible: true
                               allow_light_slider_to_0: true
                               visibility: >-
                                 ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.globe_small']?.attributes?.supported_color_modes ?? [])}
-                        rows: 1
+                            - entity: light.globe_small
+                              icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
+                          rows: 1
+                        styles: |-
+                          ha-card .bubble-sub-button-slider-1 {
+                            flex: 1 1 auto !important;
+                            width: auto !important;
+                            max-width: none !important;
+                          }
                       - type: custom:bubble-card
                         card_type: button
                         button_type: switch
@@ -865,17 +877,23 @@ views:
                         sub_button:
                           main:
                             - entity: light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm
-                              icon: mdi:power
-                              show_background: true
-                              tap_action:
-                                action: toggle
-                            - entity: light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm
                               sub_button_type: slider
                               always_visible: true
                               allow_light_slider_to_0: true
                               visibility: >-
                                 ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm']?.attributes?.supported_color_modes ?? [])}
-                        rows: 1
+                            - entity: light.ikea_of_sweden_tradfri_bulb_e27_cws_globe_806lm
+                              icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
+                          rows: 1
+                        styles: |-
+                          ha-card .bubble-sub-button-slider-1 {
+                            flex: 1 1 auto !important;
+                            width: auto !important;
+                            max-width: none !important;
+                          }
                       - type: custom:bubble-card
                         card_type: button
                         button_type: switch
@@ -895,17 +913,23 @@ views:
                         sub_button:
                           main:
                             - entity: light.woonkamer_donut
-                              icon: mdi:power
-                              show_background: true
-                              tap_action:
-                                action: toggle
-                            - entity: light.woonkamer_donut
                               sub_button_type: slider
                               always_visible: true
                               allow_light_slider_to_0: true
                               visibility: >-
                                 ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.woonkamer_donut']?.attributes?.supported_color_modes ?? [])}
-                        rows: 1
+                            - entity: light.woonkamer_donut
+                              icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
+                          rows: 1
+                        styles: |-
+                          ha-card .bubble-sub-button-slider-1 {
+                            flex: 1 1 auto !important;
+                            width: auto !important;
+                            max-width: none !important;
+                          }
                       - type: custom:bubble-card
                         card_type: button
                         button_type: switch
@@ -925,17 +949,23 @@ views:
                         sub_button:
                           main:
                             - entity: light.woonkamer_licht_toren
-                              icon: mdi:power
-                              show_background: true
-                              tap_action:
-                                action: toggle
-                            - entity: light.woonkamer_licht_toren
                               sub_button_type: slider
                               always_visible: true
                               allow_light_slider_to_0: true
                               visibility: >-
                                 ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.woonkamer_licht_toren']?.attributes?.supported_color_modes ?? [])}
-                        rows: 1
+                            - entity: light.woonkamer_licht_toren
+                              icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
+                          rows: 1
+                        styles: |-
+                          ha-card .bubble-sub-button-slider-1 {
+                            flex: 1 1 auto !important;
+                            width: auto !important;
+                            max-width: none !important;
+                          }
                   # Climate: the header shows the temperature and the humidity
                   - type: vertical-stack
                     cards:
@@ -950,18 +980,18 @@ views:
                           icon_size: var(--icon-size-2xs)
                         sub_button:
                           main:
-                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_3
                               icon: mdi:circle
                               show_state: true
                               show_background: false
                               origami_header:
-                                name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity'), 0, '%')}
+                                name: ${num(state, 1)}° / ${num(states('sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_3'), 0, '%')}
                                 color: >-
                                   ${(t => [[0, '#ffffff'], [5, '#87CEEB'], [15, '#69b5a5'], [20, '#4caf50'], [25, '#FFEB3B'], [28, '#FF9800'], [Infinity, '#f44336']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
                       - type: custom:bubble-card
                         card_type: button
                         button_type: name
-                        entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                        entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_3
                         show_icon: false
                         show_name: false
                         modules:
@@ -971,8 +1001,12 @@ views:
                           frameless: true
                         origami_graph:
                           entities:
-                            - sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
-                          color: temperature
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_3
+                              name: Temp
+                              color: temperature
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_3
+                              name: Vocht
+                              color: blue
                           grid: true
                           points: last
                         tap_action:
@@ -1115,17 +1149,23 @@ views:
                         sub_button:
                           main:
                             - entity: light.kajplats_e27_cws_globe_1055lm
-                              icon: mdi:power
-                              show_background: true
-                              tap_action:
-                                action: toggle
-                            - entity: light.kajplats_e27_cws_globe_1055lm
                               sub_button_type: slider
                               always_visible: true
                               allow_light_slider_to_0: true
                               visibility: >-
                                 ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.kajplats_e27_cws_globe_1055lm']?.attributes?.supported_color_modes ?? [])}
-                        rows: 1
+                            - entity: light.kajplats_e27_cws_globe_1055lm
+                              icon: mdi:power
+                              show_background: true
+                              tap_action:
+                                action: toggle
+                          rows: 1
+                        styles: |-
+                          ha-card .bubble-sub-button-slider-1 {
+                            flex: 1 1 auto !important;
+                            width: auto !important;
+                            max-width: none !important;
+                          }
                   # Plugs
                   - type: custom:bubble-card
                     card_type: button
@@ -1219,8 +1259,12 @@ views:
                           frameless: true
                         origami_graph:
                           entities:
-                            - sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_2
-                          color: temperature
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_2
+                              name: Temp
+                              color: temperature
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_2
+                              name: Vocht
+                              color: blue
                           grid: true
                           points: last
                         tap_action:
@@ -1278,17 +1322,23 @@ views:
                     sub_button:
                       main:
                         - entity: light.slaapkamer
-                          icon: mdi:power
-                          show_background: true
-                          tap_action:
-                            action: toggle
-                        - entity: light.slaapkamer
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
                           visibility: >-
                             ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.slaapkamer']?.attributes?.supported_color_modes ?? [])}
-                    rows: 1
+                        - entity: light.slaapkamer
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
+                      rows: 1
+                    styles: |-
+                      ha-card .bubble-sub-button-slider-1 {
+                        flex: 1 1 auto !important;
+                        width: auto !important;
+                        max-width: none !important;
+                      }
                   - type: custom:bubble-card
                     card_type: button
                     button_type: switch
@@ -1308,17 +1358,23 @@ views:
                     sub_button:
                       main:
                         - entity: light.slaapkamer_zoutlamp
-                          icon: mdi:power
-                          show_background: true
-                          tap_action:
-                            action: toggle
-                        - entity: light.slaapkamer_zoutlamp
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
                           visibility: >-
                             ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.slaapkamer_zoutlamp']?.attributes?.supported_color_modes ?? [])}
-                    rows: 1
+                        - entity: light.slaapkamer_zoutlamp
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
+                      rows: 1
+                    styles: |-
+                      ha-card .bubble-sub-button-slider-1 {
+                        flex: 1 1 auto !important;
+                        width: auto !important;
+                        max-width: none !important;
+                      }
                   - type: vertical-stack
                     cards:
                       - type: custom:bubble-card
@@ -1353,8 +1409,12 @@ views:
                           frameless: true
                         origami_graph:
                           entities:
-                            - sensor.slaapkamer_klimaat_sensor_slaapkamer_temperature
-                          color: temperature
+                            - entity: sensor.slaapkamer_klimaat_sensor_slaapkamer_temperature
+                              name: Temp
+                              color: temperature
+                            - entity: sensor.slaapkamer_klimaat_sensor_slaapkamer_humidity
+                              name: Vocht
+                              color: blue
                           grid: true
                           points: last
                         tap_action:
@@ -1412,17 +1472,23 @@ views:
                     sub_button:
                       main:
                         - entity: light.bureaulamp
-                          icon: mdi:power
-                          show_background: true
-                          tap_action:
-                            action: toggle
-                        - entity: light.bureaulamp
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
                           visibility: >-
                             ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.bureaulamp']?.attributes?.supported_color_modes ?? [])}
-                    rows: 1
+                        - entity: light.bureaulamp
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
+                      rows: 1
+                    styles: |-
+                      ha-card .bubble-sub-button-slider-1 {
+                        flex: 1 1 auto !important;
+                        width: auto !important;
+                        max-width: none !important;
+                      }
                   - type: custom:bubble-card
                     card_type: button
                     button_type: switch
@@ -1442,17 +1508,23 @@ views:
                     sub_button:
                       main:
                         - entity: light.werkkamer_lelijke_lamp
-                          icon: mdi:power
-                          show_background: true
-                          tap_action:
-                            action: toggle
-                        - entity: light.werkkamer_lelijke_lamp
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
                           visibility: >-
                             ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.werkkamer_lelijke_lamp']?.attributes?.supported_color_modes ?? [])}
-                    rows: 1
+                        - entity: light.werkkamer_lelijke_lamp
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
+                      rows: 1
+                    styles: |-
+                      ha-card .bubble-sub-button-slider-1 {
+                        flex: 1 1 auto !important;
+                        width: auto !important;
+                        max-width: none !important;
+                      }
                   - type: vertical-stack
                     cards:
                       - type: custom:bubble-card
@@ -1487,8 +1559,12 @@ views:
                           frameless: true
                         origami_graph:
                           entities:
-                            - sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_5
-                          color: temperature
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_5
+                              name: Temp
+                              color: temperature
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_5
+                              name: Vocht
+                              color: blue
                           grid: true
                           points: last
                         tap_action:
@@ -1546,17 +1622,23 @@ views:
                     sub_button:
                       main:
                         - entity: light.badkamer_plafond_badkamer
-                          icon: mdi:power
-                          show_background: true
-                          tap_action:
-                            action: toggle
-                        - entity: light.badkamer_plafond_badkamer
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
                           visibility: >-
                             ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.badkamer_plafond_badkamer']?.attributes?.supported_color_modes ?? [])}
-                    rows: 1
+                        - entity: light.badkamer_plafond_badkamer
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
+                      rows: 1
+                    styles: |-
+                      ha-card .bubble-sub-button-slider-1 {
+                        flex: 1 1 auto !important;
+                        width: auto !important;
+                        max-width: none !important;
+                      }
                   - type: vertical-stack
                     cards:
                       - type: custom:bubble-card
@@ -1591,8 +1673,12 @@ views:
                           frameless: true
                         origami_graph:
                           entities:
-                            - sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_4
-                          color: temperature
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature_4
+                              name: Temp
+                              color: temperature
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity_4
+                              name: Vocht
+                              color: blue
                           grid: true
                           points: last
                         tap_action:
@@ -1650,17 +1736,23 @@ views:
                     sub_button:
                       main:
                         - entity: light.hal
-                          icon: mdi:power
-                          show_background: true
-                          tap_action:
-                            action: toggle
-                        - entity: light.hal
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
                           visibility: >-
                             ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.hal']?.attributes?.supported_color_modes ?? [])}
-                    rows: 1
+                        - entity: light.hal
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
+                      rows: 1
+                    styles: |-
+                      ha-card .bubble-sub-button-slider-1 {
+                        flex: 1 1 auto !important;
+                        width: auto !important;
+                        max-width: none !important;
+                      }
                   - type: vertical-stack
                     cards:
                       - type: custom:bubble-card
@@ -1695,8 +1787,12 @@ views:
                           frameless: true
                         origami_graph:
                           entities:
-                            - sensor.klimaatsensor_hal_temperature
-                          color: temperature
+                            - entity: sensor.klimaatsensor_hal_temperature
+                              name: Temp
+                              color: temperature
+                            - entity: sensor.klimaatsensor_hal_humidity
+                              name: Vocht
+                              color: blue
                           grid: true
                           points: last
                         tap_action:
@@ -1754,17 +1850,23 @@ views:
                     sub_button:
                       main:
                         - entity: light.lsc_power_strip_eu_excl_power_meter_socket_4
-                          icon: mdi:power
-                          show_background: true
-                          tap_action:
-                            action: toggle
-                        - entity: light.lsc_power_strip_eu_excl_power_meter_socket_4
                           sub_button_type: slider
                           always_visible: true
                           allow_light_slider_to_0: true
                           visibility: >-
                             ${(m => m.some((c) => c !== 'onoff'))(hass.states['light.lsc_power_strip_eu_excl_power_meter_socket_4']?.attributes?.supported_color_modes ?? [])}
-                    rows: 1
+                        - entity: light.lsc_power_strip_eu_excl_power_meter_socket_4
+                          icon: mdi:power
+                          show_background: true
+                          tap_action:
+                            action: toggle
+                      rows: 1
+                    styles: |-
+                      ha-card .bubble-sub-button-slider-1 {
+                        flex: 1 1 auto !important;
+                        width: auto !important;
+                        max-width: none !important;
+                      }
                   - type: vertical-stack
                     cards:
                       - type: custom:bubble-card
@@ -1799,8 +1901,12 @@ views:
                           frameless: true
                         origami_graph:
                           entities:
-                            - sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
-                          color: temperature
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_temperature
+                              name: Temp
+                              color: temperature
+                            - entity: sensor.ewelink_ck_tlsr8656_ss5_01_7014_humidity
+                              name: Vocht
+                              color: blue
                           grid: true
                           points: last
                         tap_action:
@@ -2258,15 +2364,6 @@ views:
                     sub_button:
                       main: []
                       bottom:
-                        - name: Netflix
-                          show_name: true
-                          tap_action:
-                            action: perform-action
-                            perform_action: media_player.select_source
-                            target:
-                              entity_id: media_player.woonkamer_shield_tv
-                            data:
-                              source: Netflix
                         - name: YouTube
                           show_name: true
                           tap_action:
@@ -2275,16 +2372,7 @@ views:
                             target:
                               entity_id: media_player.woonkamer_shield_tv
                             data:
-                              source: YouTube
-                        - name: Disney+
-                          show_name: true
-                          tap_action:
-                            action: perform-action
-                            perform_action: media_player.select_source
-                            target:
-                              entity_id: media_player.woonkamer_shield_tv
-                            data:
-                              source: Disney+
+                              source: tizentube
                         - name: Spotify
                           show_name: true
                           tap_action:
@@ -2398,7 +2486,7 @@ views:
                             target:
                               entity_id: remote.woonkamer_shield_tv
                             data:
-                              command: DPAD_UP
+                              command: UP
                         - name: Left
                           css_class: left
                           icon: mdi:chevron-left
@@ -2408,7 +2496,7 @@ views:
                             target:
                               entity_id: remote.woonkamer_shield_tv
                             data:
-                              command: DPAD_LEFT
+                              command: LEFT
                         - name: OK
                           css_class: ok
                           show_name: true
@@ -2418,7 +2506,7 @@ views:
                             target:
                               entity_id: remote.woonkamer_shield_tv
                             data:
-                              command: DPAD_CENTER
+                              command: ENTER
                         - name: Right
                           css_class: right
                           icon: mdi:chevron-right
@@ -2428,7 +2516,7 @@ views:
                             target:
                               entity_id: remote.woonkamer_shield_tv
                             data:
-                              command: DPAD_RIGHT
+                              command: RIGHT
                         - name: Down
                           css_class: down
                           icon: mdi:chevron-down
@@ -2438,7 +2526,7 @@ views:
                             target:
                               entity_id: remote.woonkamer_shield_tv
                             data:
-                              command: DPAD_DOWN
+                              command: DOWN
             grid_options:
               columns: full
               rows: auto
@@ -2565,10 +2653,7 @@ views:
                   - type: custom:auto-entities
                     show_empty: false
                     card:
-                      type: grid
-                      columns: 1
-                      grid_options:
-                        columns: full
+                      type: vertical-stack
                     card_param: cards
                     sort:
                       method: name
