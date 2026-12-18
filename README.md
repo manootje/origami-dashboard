@@ -8,7 +8,7 @@ A Home Assistant dashboard built from [Origami](https://github.com/hazymorning/o
 - **Favorieten**: quick rows for music, TV, lights, server and the washing machine
 - **Muziek**: speaker picker (Shield + Chrome cast), playback controls, group volume
 - **TV**: NVIDIA Shield with power, stepped volume, app launchers and a D-pad
-- **Lampen**: Woonkamer group card with 4 scenes and per-lamp sliders in a mini pop-up
+- **Lampen**: every light in one list (no light group needed), each row toggling on tap with a power button next to a slider that only appears for dimmable lights, plus the 4 Woonkamer scenes
 - **Server**: HA/NAS/Proxmox status, updates, backups, maintenance actions
 - **Navbar**: bottom navigation bar with badges, a media player bar and a pop-up for scenes
 - **Wasmachine notification** (Origami Notifications): notifies when the washing machine runs
@@ -71,7 +71,7 @@ Create these four Woonkamer scenes (**Settings → Automations & scenes → Scen
 | `scene.woonkamer_film` | ~20 % | dim warm |
 | `scene.woonkamer_nacht` | ~10 % | very dim |
 
-The dashboard also expects the light group helper **Woonkamer** (`light.woonkamer`) with the Woonkamer lamps as members.
+The scenes are the four Woonkamer scenes (**Settings → Automations & scenes → Scenes**). Suggested brightness/color:
 
 ## Things to check
 
